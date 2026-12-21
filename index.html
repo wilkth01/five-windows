@@ -292,7 +292,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; padding: .2rem 1.6rem 1.6re
 #gift .tap { position: absolute; left: 0; right: 0; bottom: 2.2vh; } #gift .tap span { display: inline-block; background: #FFD479; color: #12173C; font-size: 2.3rem; font-weight: 600; border-radius: .4rem; padding: .7rem 2rem .8rem; }
 #gift .hl { position: absolute; left: 0; right: 0; top: 9vh; } #gift .hl .a { font-size: 8.6vw; font-weight: 600; line-height: 1; color: #FFD479; letter-spacing: -.02em; } #gift .hl .b { font-size: 5.2vw; font-weight: 500; line-height: 1.15; margin-top: 1vh; }
 #gift .wd { display: inline-block; white-space: nowrap; margin: 0 .14em; } #gift .ch { display: inline-block; transform: scale(0); animation: pop .5s cubic-bezier(.3,1.7,.5,1) forwards; } @keyframes pop { to { transform: scale(1); } }
-#gift .cards { position: absolute; left: 0; right: 0; bottom: 21vh; height: 34vh; } #gift .pc { position: absolute; left: 50%; bottom: 0; width: 21vw; height: 30vh; margin-left: -10.5vw; background: #fff; padding: .6vh .6vh 0; box-sizing: border-box; transform: translate3d(0,80vh,0); transition: transform 1.1s cubic-bezier(.2,1,.3,1); }
+#gift .cards { position: absolute; left: 0; right: 0; bottom: 21vh; height: 34vh; } #gift .pc { position: absolute; left: 50%; bottom: 0; width: 21vw; height: 30vh; margin-left: -10.5vw; background: #fff; padding: .6vh .6vh 0; box-sizing: border-box; will-change: transform; transform: translate3d(0,64vh,0); transition: transform 1.1s cubic-bezier(.2,1,.3,1); }
 #gift .pc svg { width: 100%; height: 23.5vh; } #gift .pc p { margin: .4vh 0 0; font-size: 1.6rem; font-weight: 600; color: #12173C; }
 #gift .from { position: absolute; left: 0; right: 0; bottom: 12.6vh; font-size: 2.5rem; font-weight: 500; opacity: 0; transition: opacity 1.4s; } #gift .from.on { opacity: 1; }
 
@@ -1256,7 +1256,9 @@ function checkGift() {
   hideCele(); closeAll(); G.on = true;
   const el = $('gift'), home = places()[0], L = LIGHT.night;
   el.className = 'full on';
-  el.innerHTML = `<div class="bgs"><div class="fill" style="position:absolute;background:linear-gradient(${L.s.join(',')})"></div>${Array.from({ length: 60 }, () => `<i style="position:absolute;left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 55).toFixed(1)}%;width:.4vh;height:.4vh;border-radius:50%;background:#fff;opacity:${(.3 + Math.random() * .7).toFixed(2)}"></i>`).join('')}<div style="position:absolute;left:0;bottom:0;width:100%;height:60%;${nightVars(true)}">${posterLayers((home && home.scene) || 'bedford')}</div></div><canvas></canvas><div class="rkt">${svg(rocketSvg('') + flameSvg, '25 0 50 300', 'xMidYMax meet').replace('<svg', '<svg style="width:100%;height:100%;overflow:visible"')}</div><div class="top">Merry Christmas to<b>${esc(setting('greeting_names', 'all of you'))}</b></div><div class="bx wob">${boxSvg}</div><div class="tap"><span>Tap the present to open it</span></div>`;
+  el.innerHTML = `<div class="bgs"><div class="fill" style="position:absolute;background:linear-gradient(${L.s.join(',')})"></div>${Array.from({ length: 60 }, () => `<i style="position:absolute;left:${(Math.random() * 100).toFixed(1)}%;top:${(Math.random() * 55).toFixed(1)}%;width:.4vh;height:.4vh;border-radius:50%;background:#fff;opacity:${(.3 + Math.random() * .7).toFixed(2)}"></i>`).join('')}<div style="position:absolute;left:0;bottom:0;width:100%;height:60%;${nightVars(true)}">${posterLayers((home && home.scene) || 'bedford')}</div></div><canvas></canvas><div class="rkt">${svg(rocketSvg('') + flameSvg, '25 0 50 300', 'xMidYMax meet').replace('<svg', '<svg style="width:100%;height:100%;overflow:visible"')}</div><div class="top">Merry Christmas to<b>${esc(setting('greeting_names', 'all of you'))}</b></div><div class="bx wob">${boxSvg}</div><div class="tap"><span>Tap the present to open it</span></div>`
+    // The postcards wait below the screen, already drawn: drawing them mid-show froze the frame for a second
+    + `<div class="cards">${places().slice(0, 5).map((p, i) => `<div class="pc" style="${dayVars(i)}">${posterSvg(SCENES[p.scene] ? p.scene : 'hills', '760 130 760 400')}<p>${esc(p.name)}</p></div>`).join('')}</div><div class="from">${esc(setting('gift_from', 'Love, all of us'))}</div>`;
   G.p = party(el, (o, W, H, dt) => { if (G.snow !== false && Math.random() < dt * 26) o.parts.push({ x: Math.random() * W, y: -4, vx: 6, vy: 26 + Math.random() * 20, c: '#fff', life: 16, age: 0 }); if (G.fire && Math.random() < dt * 1.7) sparkBurst(o, W * (.08 + Math.random() * .84), H * (.08 + Math.random() * .42), 44, pick(PARTY)); });
   G.snow = true; G.fire = false; G.ready = false;
   el.onclick = e => { e.stopPropagation(); if (!G.go) { G.go = true; playGift(); } else if (G.ready) closeGift(); };
@@ -1270,7 +1272,7 @@ function playGift() {
   el.querySelector('.top').style.opacity = 0; el.querySelector('.tap').remove();
   bx.className = 'bx shk'; jingle();
   const W = innerWidth * .5, H = innerHeight * .5;
-  later(1000, () => { bx.className = 'bx'; el.querySelector('#lid').setAttribute('class', 'off'); confetti(G.p, W / 2, H * .72, 130, PARTY); });
+  later(1000, () => { bx.className = 'bx'; el.querySelector('#lid').setAttribute('class', 'off'); confetti(G.p, W / 2, H * .72, 95, PARTY); });
   later(1500, () => { rk.classList.add('hot', 'rise'); hv.querySelector('.flame').style.opacity = 1; });
   later(2300, () => { el.classList.add('fly'); bx.classList.add('down'); G.snow = false; });
   later(2250, () => { const l = el.querySelector('#lid'); if (l) l.remove(); });
@@ -1282,8 +1284,7 @@ function playGift() {
     el.insertAdjacentHTML('beforeend', `<div class="hl"><div class="a">${line('Merry Christmas!')}</div><div class="b">${line(setting('greeting_names', 'To all of you'))}</div></div>`);
   });
   later(8600, () => {
-    const pl = places().slice(0, 5), n = pl.length; if (!n) return;
-    el.insertAdjacentHTML('beforeend', `<div class="cards">${pl.map((p, i) => `<div class="pc" style="${dayVars(i)}">${posterSvg(SCENES[p.scene] ? p.scene : 'hills', '760 130 760 400')}<p>${esc(p.name)}</p></div>`).join('')}</div><div class="from">${esc(setting('gift_from', 'Love, all of us'))}</div>`);
+    const n = el.querySelectorAll('.pc').length;
     [...el.querySelectorAll('.pc')].forEach((c, i) => later(120 + i * 330, () => { const o = i - (n - 1) / 2; c.style.transform = `translate3d(${(o * 18.4).toFixed(1)}vw,${(Math.abs(o) * 1.2).toFixed(1)}vh,0) rotate(${(o * 2.6).toFixed(1)}deg)`; }));
   });
   later(11200, () => { const f = el.querySelector('.from'); if (f) f.classList.add('on'); });
