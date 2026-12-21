@@ -89,7 +89,7 @@ svg { display: block; }
 #clock span { font-size: 2.9rem; font-weight: 500; letter-spacing: 0; margin-left: .7rem; }
 #date { font-size: 2.7rem; font-weight: 400; line-height: 1.15; }
 #right { z-index: 1; right: 1.6rem; top: 2.1rem; width: 30.6rem; text-align: left; }
-#right > div { transition: opacity .4s; } #right.sw > div { opacity: 0; }
+#right > div { transition: opacity .4s; } #right.sw > div { opacity: .004; }
 #pname { font-size: 2.6rem; font-weight: 600; line-height: 1.1; }
 #pnow { display: flex; align-items: center; margin-top: .1rem; }
 #pnow .t { font-size: 5.4rem; font-weight: 500; line-height: 1; letter-spacing: -.02em; }
@@ -448,7 +448,7 @@ function paintLight(L, scene, slow) {
   // Colors belong to the arriving scene alone, so the one that is leaving isn't redrawn in the middle of its exit
   const css = lightVars(L);
   if (scene && scene.dataset.c !== css) { scene.dataset.c = css; scene.style.cssText = css; }
-  document.documentElement.style.setProperty('--band', L.band);
+  document.body.style.backgroundColor = $('view').style.backgroundColor = L.band; // not a page-wide variable: that would restyle everything
   const g = 'linear-gradient(180deg,' + L.s[0] + ' 0%,' + L.s[1] + ' 52%,' + L.s[2] + ' 88%)', sky = $('sky'), top = sky.lastElementChild;
   if (!top || top.dataset.g !== g) {
     const el = document.createElement('div'); el.dataset.g = g; el.style.background = g; sky.appendChild(el);
@@ -860,12 +860,13 @@ function travelTo(i, quick) {
   $('scenes').querySelectorAll('.scene.in').forEach(x => x.remove());
   colorScene(el, p); $('scenes').appendChild(el); old.classList.add('wait');
   document.querySelectorAll('#strip .pl').forEach((b, k) => b.classList.toggle('on', k === S.placeIdx));
+  $('right').classList.add('sw'); setTimeout(() => { if (S.trip === tok) renderPlace(); }, 420);
   setTimeout(() => {
     if (S.trip !== tok) return;
-    old.classList.add('out'); el.classList.remove('in'); words(false); renderLight(true);
+    old.classList.add('out'); el.classList.remove('in'); renderLight(true); setTimeout(() => $('right').classList.remove('sw'), 350);
     setTimeout(() => old.remove(), 1200);
     setTimeout(() => { el.classList.remove('go'); renderStrip(); }, 1700);
-  }, 650);
+  }, 750);
 }
 const colorScene = (el, p) => { const v = lightVars(palette(p, now())); el.dataset.c = v; el.style.cssText = v; };
 function renderLight(slow) {
