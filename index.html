@@ -697,7 +697,13 @@ function espnBoard(src, day) { // shared by teams in the same league during one 
 function espnTeam(t) {
   const key = t.source + '/' + t.id, old = S.espn[key] || { games: [], heavy: 0 }, n = now();
   const due = Date.now() - (old.heavy || 0) > (old.games.length ? 12 * HOUR : HOUR);
-  const season = due ? getJson(ESPN + key.replace(/\/([^/]+)$/, '/teams/$1') + '/schedule').then(j => ({ games: (j.events || []).map(e => slimGame(e, t)).filter(Boolean), team: j.team || {} })) : Promise.resolve(null);
+  const url = ESPN + key.replace(/\/([^/]+)$/, '/teams/$1') + '/schedule', slim = j => (j.events || []).map(e => slimGame(e, t)).filter(Boolean);
+  const season = !due ? Promise.resolve(null) : getJson(url).then(j => {
+    const h = { games: slim(j), team: j.team || {} };
+    // Regular season over: look for playoff games before ESPN switches the schedule over
+    if (h.games.some(g => g.state !== 'post') || !j.season || j.season.type !== 2) return h;
+    return getJson(url + '?seasontype=3').then(p => { h.games = h.games.concat(slim(p)); return h; }).catch(() => h);
+  });
   let err = false, again = false;
   return season.catch(() => { err = true; return null; }).then(h => {
     const by = {};
