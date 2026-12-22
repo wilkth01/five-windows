@@ -141,11 +141,12 @@ main { flex: 1 1 auto; min-height: 0; display: flex; padding: .2rem 1.6rem 1.6re
 /* scoreboard */
 .tm { display: flex; align-items: center; flex: 1 1 0; min-height: 0; max-height: 5.6rem; }
 .bdg { flex: 0 0 auto; width: 3.7rem; height: 2.9rem; margin-right: 1rem; border-radius: .3rem; display: flex; align-items: center; justify-content: center; font-size: 1.35rem; font-weight: 700; letter-spacing: .01em; }
+.bdg.l { font-size: 1.12rem; letter-spacing: 0; }
 .tm .x { flex: 1 1 auto; min-width: 0; }
 .tm .a, .tm .b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tm .a { font-size: 1.55rem; font-weight: 600; line-height: 1.18; }
 .tm .b { font-size: 1.35rem; line-height: 1.2; color: var(--sub); }
-.six .tm .a { font-size: 1.42rem; } .six .tm .b { font-size: 1.22rem; } .six .bdg { height: 2.5rem; }
+.three .tm { max-height: none; } .three .tm .a { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 1.5rem; } .three .tm .b { font-size: 1.24rem; }
 .live { color: var(--hot); font-weight: 600; }
 .live::before { content: ''; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: var(--hot); margin-right: .5rem; animation: tw 1.6s ease-in-out infinite; }
 /* golf */
@@ -178,10 +179,11 @@ main { flex: 1 1 auto; min-height: 0; display: flex; padding: .2rem 1.6rem 1.6re
 .cd div { margin-right: 1.1rem; }
 .cd b { display: block; font-size: 3.7rem; font-weight: 500; line-height: .95; letter-spacing: -.01em; color: #FFD479; }
 .cd span { font-size: 1.25rem; color: #B7C0EE; }
+#launch .cd.wide b { font-size: 3.1rem; line-height: 1.13; } #launch .cd.wide div { margin-right: .8rem; } /* 23 47 45 would run into the rocket */
 .dg { display: inline-block; width: .59em; text-align: center; }
 #launch .d { font-size: 1.45rem; line-height: 1.32; max-width: 17.5rem; margin-top: auto; }
 #launch .d b { font-weight: 600; }
-#launch .say { font-size: 2.1rem; font-weight: 600; color: #FFD479; line-height: 1.15; margin: .9rem 0; max-width: 17rem; }
+#launch .say { font-size: 1.95rem; font-weight: 600; color: #FFD479; line-height: 1.15; margin: .9rem 0; max-width: 12.4rem; }
 
 /* alert */
 #alert { z-index: 2; display: none; position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: #FFD479; color: #2A1A00; font-size: 1.55rem; font-weight: 600; border-radius: .35rem; padding: .5rem 1.3rem; max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -665,8 +667,8 @@ const getJson = u => fetch(u, { cache: 'no-store' }).then(r => { if (!r.ok) thro
 
 /* ==================================================================== */
 /* ESPN: read by the frame itself (ESPN turns Google's servers away)    */
-/* The small team file is checked often; the big season file (up to     */
-/* 1.6 MB) only twice a day, and only a few slim rows of it are kept.   */
+/* The big season file (up to 1.6 MB) is read only twice a day and after */
+/* a game ends, and only a few slim rows of it are kept.                */
 /* ==================================================================== */
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
 const scoreVal = v => v == null ? null : typeof v === 'object' ? (v.displayValue !== undefined ? v.displayValue : v.value !== undefined ? String(v.value) : null) : String(v);
@@ -685,23 +687,33 @@ function slimGame(ev, t) {
     tv: [...new Set((c.broadcasts || []).filter(b => b.media && (!b.market || b.market.type === 'National')).map(b => b.media.shortName))].slice(0, 2).join(', '),
     spring: !!(ev.seasonType && /pre/i.test(ev.seasonType.name || '')) };
 }
+// ESPN's short team page stopped letting web pages read it (December 2026), so everything comes from
+// the season schedule, and live scores from the day's scoreboard.
+const etDay = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, '');
+function espnBoard(src, day) { // shared by teams in the same league during one round of checks
+  const k = src + day, b = S.boards || (S.boards = {});
+  return b[k] || (b[k] = getJson(ESPN + src + '/scoreboard?dates=' + day + (/college/.test(src) ? '&groups=50&limit=400' : '')).then(j => j.events || []));
+}
 function espnTeam(t) {
-  const key = t.source + '/' + t.id, old = S.espn[key] || { games: [], heavy: 0 }, base = ESPN + t.source + '/teams/' + t.id;
-  const light = getJson(base).then(j => ({ next: ((j.team && j.team.nextEvent) || []).map(e => slimGame(e, t)).filter(Boolean),
-    rec: j.team && j.team.record && j.team.record.items && j.team.record.items[0] ? j.team.record.items[0].summary : '', stand: (j.team && j.team.standingSummary) || '' }));
-  return light.then(l => {
-    // The season file: twice a day, and again as soon as a game has finished (for the new record and standing)
-    const ended = l.next.some(g => g.state === 'post' && !old.games.some(o => o.eid === g.eid && o.state === 'post'));
-    const due = ended || Date.now() - (old.heavy || 0) > 12 * HOUR || (!old.games.length && Date.now() - (old.heavy || 0) > HOUR);
-    return due ? getJson(base + '/schedule').then(j => [l, (j.events || []).map(e => slimGame(e, t)).filter(Boolean), j.team || {}]).catch(() => [l, null, {}]) : [l, null, {}];
-  }).then(([l, h, tm]) => {
+  const key = t.source + '/' + t.id, old = S.espn[key] || { games: [], heavy: 0 }, n = now();
+  const due = Date.now() - (old.heavy || 0) > (old.games.length ? 12 * HOUR : HOUR);
+  const season = due ? getJson(ESPN + key.replace(/\/([^/]+)$/, '/teams/$1') + '/schedule').then(j => ({ games: (j.events || []).map(e => slimGame(e, t)).filter(Boolean), team: j.team || {} })) : Promise.resolve(null);
+  let err = false, again = false;
+  return season.catch(() => { err = true; return null; }).then(h => {
     const by = {};
-    (h || old.games).forEach(g => { by[g.eid] = g; });
-    l.next.forEach(g => { by[g.eid] = g; });
-    const n = now(), all = Object.values(by).filter(g => g.state !== 'off').sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-    const past = all.filter(g => g.state === 'post').slice(-4), rest = all.filter(g => g.state !== 'post' && Date.parse(g.date) > n - 9 * HOUR).slice(0, 14);
-    S.espn[key] = { games: past.concat(rest), heavy: h ? Date.now() : old.heavy, rec: tm.recordSummary || (h ? l.rec : old.rec) || l.rec, stand: tm.standingSummary || (h ? l.stand : old.stand) || l.stand, t: Date.now() };
-  }).catch(() => { S.espn[key] = Object.assign(old, { err: true }); });
+    old.games.forEach(g => { if (!h || g.state !== 'pre') by[g.eid] = g; });
+    if (h) h.games.forEach(g => { const o = by[g.eid]; if (o && o.state === 'post' && g.state !== 'post' && g.state !== 'off') again = true; else by[g.eid] = g; }); // a final we already saw stays final
+    const near = Object.values(by).filter(g => { const d = Date.parse(g.date); return (g.state === 'pre' || g.state === 'in') && d - n < 20 * MIN && n - d < 9 * HOUR; });
+    return Promise.all(near.map(g => espnBoard(t.source, etDay(g.date)).then(evs => {
+      const ev = evs.find(e => String(e.id) === g.eid), x = ev && slimGame(ev, t); if (!x) return;
+      if (x.state === 'post') again = true; // the record and standing need another look
+      by[g.eid] = Object.assign({}, g, { state: x.state, us: x.us, them: x.them, res: x.res, ot: x.ot, detail: x.detail, date: x.date });
+    }).catch(() => { err = true; }))).then(() => {
+      const all = Object.values(by).filter(g => g.state !== 'off').sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+      const past = all.filter(g => g.state === 'post').slice(-4), rest = all.filter(g => g.state !== 'post' && Date.parse(g.date) > n - 9 * HOUR).slice(0, 14), tm = (h && h.team) || {};
+      S.espn[key] = { games: past.concat(rest), heavy: again ? Date.now() - 12 * HOUR + 25 * MIN : h ? Date.now() : old.heavy, rec: tm.recordSummary || old.rec || '', stand: tm.standingSummary || old.stand || '', t: Date.now(), err };
+    });
+  });
 }
 // Every game for one team that is near enough to matter
 function gamesOf(t) {
@@ -742,13 +754,13 @@ function loadSports(force) {
   if (!S.base || DEMO || S.espnBusy) return;
   const list = teams().filter(t => t.source), cfg = (S.base.sports || {}).golf || {};
   if (!force && S.espnT && Date.now() - S.espnT < 10 * MIN) return;
-  S.espnBusy = true;
+  S.espnBusy = true; S.boards = {};
   // One team at a time: easier on the frame's small memory than six big files at once
   let p = Promise.resolve();
-  list.forEach(t => { p = p.then(() => espnTeam(t)); });
+  list.forEach(t => { p = p.then(() => espnTeam(t)).catch(() => {}); });
   if (cfg.on) p = p.then(() => espnGolf(cfg)).then(g => { S.golf = g; }).catch(() => {});
   p.then(() => {
-    S.espnBusy = false; S.espnT = Date.now();
+    S.espnBusy = false; S.espnT = Date.now(); S.boards = {};
     save_(STORE + ':espn', { espn: S.espn, golf: S.golf });
     renderHome(); maybeCelebrate();
   });
@@ -995,7 +1007,7 @@ function renderAgenda() {
 /* ==================================================================== */
 /* Home: the middle card (scores, golf, news, messages)                 */
 /* ==================================================================== */
-const badge = t => `<span class="bdg" style="background:${t.color || '#33415C'};color:${t.accent || '#fff'}">${esc(t.short || String(t.label || '').slice(0, 3).toUpperCase())}</span>`;
+const badge = t => `<span class="bdg${String(t.short || '').length > 3 ? ' l' : ''}" style="background:${t.color || '#33415C'};color:${t.accent || '#fff'}">${esc(t.short || String(t.label || '').slice(0, 3).toUpperCase())}</span>`;
 function resultWords(g) { const s = `${g.us}–${g.them}`, ot = g.ot ? (/SO/.test(g.ot) ? ' (shootout)' : /OT/.test(g.ot) ? ' (OT)' : ` (${g.ot} innings)`) : ''; return (g.res === 'W' ? 'Beat ' : g.res === 'L' ? 'Lost to ' : 'Tied ') + g.opp + ' ' + (g.res === 'L' ? `${g.them}–${g.us}` : s) + ot; }
 function whenWords(g, mid) { const d = new Date(g.date), r = relDay(d); return (mid ? r : cap(r)) + (g.tbd ? '' : ' ' + timeStr(d).replace(':00', '')) + (g.away ? ' at ' : ' vs. ') + g.opp; }
 function teamRow(t) {
@@ -1017,7 +1029,10 @@ function buildSlides() {
   const rows = teams().map(teamRow).filter(Boolean).sort((x, y) => x.rank - y.rank);
   const g = S.golf;
   if (g && g.next && !g.cur && rows.length < 5) rows.push({ html: `<div class="tm"><span class="bdg" style="background:#1F5C3A;color:#fff">PGA</span><div class="x"><div class="a">${esc(g.next.name)}</div><div class="b">Next PGA Tour event, starts ${esc(relDay(new Date(g.next.start)))}</div></div></div>` });
-  if (rows.length) out.push({ k: 'sports', tab: 'Scores', secs: 26, html: rows.map(r => r.html).join(''), cls: rows.length > 4 ? ' six' : '' });
+  if (rows.length) { // more than four teams: three at a time, turning like pages
+    const per = rows.length > 4 ? 3 : 4, pages = []; for (let i = 0; i < rows.length; i += per) pages.push(rows.slice(i, i + per).map(r => r.html).join(''));
+    out.push({ k: 'sports', tab: 'Scores', secs: pages.length > 1 ? 13 * pages.length : 26, html: pages[0], pages, cls: rows.length > 4 ? ' three' : '' });
+  }
   if (g && g.cur) out.push({ k: 'golf', tab: 'Golf', secs: 22, html: `<div class="gh">${esc(g.cur.name)}${g.cur.major ? ', a major' : ''}</div><div class="gs">${esc(golfState(g.cur))}</div>` + golfTop(g.cur, 5) });
   const nw = okObj(b.news) && b.news.items ? b.news.items : [];
   if (nw.length) { // as many as fit (see showTab), picking up next time where this round left off
@@ -1030,12 +1045,13 @@ function buildSlides() {
 const golfState = c => c.state === 'pre' ? 'Starts ' + relDay(new Date(c.start)) : c.state === 'post' ? 'Final' : (c.detail || 'In progress');
 const golfTop = (c, n) => { const top = c.board.slice(0, n), fav = c.board.slice(n).filter(p => p.fav).slice(0, 2); return (fav.length ? top.slice(0, n - fav.length).concat(fav) : top).map(p => `<div class="gr"><span class="p">${esc(p.pos)}</span><span class="w">${esc(p.name)}</span><span class="s">${esc(p.score)}</span></div>`).join(''); };
 function showTab(i) {
-  clearTimeout(S.timers.tab);
+  clearTimeout(S.timers.tab); clearInterval(S.timers.page);
   if (!S.slides.length || i >= S.slides.length) { S.slides = buildSlides(); i = 0; }
   S.tab = i; const s = S.slides[i];
   $('tabs').className = S.slides.length > 3 ? 'many' : '';
   $('tabs').innerHTML = S.slides.length > 1 ? S.slides.map((x, k) => `<button data-t="${k}" class="${k === i ? 'on' : ''}">${esc(x.tab)}</button>`).join('') : '';
   const el = document.createElement('div'); el.className = 'sl' + (s.cls || ''); el.innerHTML = s.html; $('slide').replaceChildren(el);
+  if (s.pages && s.pages.length > 1) { let k = 0; S.timers.page = setInterval(() => { if (++k < s.pages.length) { const nx = el.cloneNode(false); nx.innerHTML = s.pages[k]; $('slide').replaceChildren(nx); } }, 13000); }
   // News: drop the last story rather than cut one in half
   if (s.k === 'news') { while (el.scrollHeight > el.clientHeight + 1 && el.children.length > 1) el.lastElementChild.remove(); S.newsAt = s.at + el.children.length; }
   S.timers.tab = setTimeout(() => showTab(S.tab + 1), s.secs * 1000);
@@ -1052,6 +1068,7 @@ const digits = s => String(s).split('').map(c => `<span class="dg" style="font-s
 function cdHtml(ms) {
   const s = Math.max(0, Math.floor(Math.abs(ms) / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), x = s % 60, two = n => ('0' + n).slice(-2);
   const p = d ? [[d, d === 1 ? 'day' : 'days'], [h, 'hours'], [two(m), 'min']] : h ? [[h, h === 1 ? 'hour' : 'hours'], [two(m), 'min'], [two(x), 'sec']] : [[m, 'min'], [two(x), 'sec']];
+  const cd = $('cd'); if (cd) cd.className = 'cd' + (p.map(q => q[0]).join('').length > 5 ? ' wide' : '');
   return p.map(q => `<div><b>${digits(q[0])}</b><span>${q[1]}</span></div>`).join('');
 }
 const launchWhen = l => { const d = new Date(l.net); return !isTimed(l) ? (/month|quarter|half|year/i.test(l.prec) ? 'Sometime in ' + fmt(d, { month: 'long' }) : cap(relDay(d)) + ', time not set') : cap(relDay(d)) + ' at ' + (/hour/i.test(l.prec) ? 'about ' : '') + timeStr(d); };
@@ -1199,6 +1216,7 @@ function showCele(o) {
   clearTimeout(S.timers.cele); S.timers.cele = setTimeout(hideCele, o.secs * 1000);
 }
 function hideCele() { clearTimeout(S.timers.cele); if (S.cele) S.cele.on = false; $('cele').className = 'full'; $('cele').innerHTML = ''; }
+const theOpp = g => (/college/.test(g.src) ? '' : 'the ') + g.opp; // the Ravens, but just Creighton
 function maybeCelebrate() {
   if (!S.base || busy() || document.body.classList.contains('night') || nowD().getHours() < 7) return;
   if (DEMO && !params.cele) return;
@@ -1212,7 +1230,7 @@ function maybeCelebrate() {
   if (!wins.length) return;
   wins.forEach(g => { seen[g.eid] = Date.now(); }); save_(STORE + ':seen', seen);
   const g = wins[0], t = teamBy(g.team), rest = wins.slice(1, 4);
-  showCele({ bg: t.color || '#12173C', accent: t.accent || '#FFD479', big: g.team + ' win!', lines: [`${g.us}–${g.them} over the ${g.opp}${g.ot && /OT/.test(g.ot) ? ' in overtime' : ''}`].concat(rest.map(x => `${x.team} too, ${x.us}–${x.them} over the ${x.opp}`)), secs: /football/.test(g.src) ? 90 : 40 });
+  showCele({ bg: t.color || '#12173C', accent: t.accent || '#FFD479', big: g.team + ' win!', lines: [`${g.us}–${g.them} over ${theOpp(g)}${g.ot && /OT/.test(g.ot) ? ' in overtime' : ''}`].concat(rest.map(x => `${x.team} too, ${x.us}–${x.them} over ${theOpp(x)}`)), secs: /football/.test(g.src) ? 90 : 40 });
 }
 
 /* ==================================================================== */
@@ -1385,7 +1403,7 @@ function openGame(eid, src) {
   (DEMO ? Promise.reject() : getJson(ESPN + src + '/summary?event=' + encodeURIComponent(eid))).then(d => {
     if (!V.open || V.token !== tok) return;
     const c = d.header.competitions[0], st = (c.status && c.status.type) || {}, ts = c.competitors.slice().sort((a, b) => (a.homeAway === 'away' ? -1 : 1)), done = st.completed || st.state === 'post';
-    const nm = t => (t.team && (t.team.nickname || t.team.name || t.team.shortDisplayName || t.team.displayName)) || '', per = Math.max(...ts.map(t => (t.linescores || []).length)), reg = /baseball/.test(src) ? 9 : /hockey/.test(src) ? 3 : 4;
+    const nm = t => (t.team && (t.team.nickname || t.team.name || t.team.shortDisplayName || t.team.displayName)) || '', per = Math.max(...ts.map(t => (t.linescores || []).length)), reg = /baseball/.test(src) ? 9 : /hockey/.test(src) ? 3 : /\/mens-college/.test(src) ? 2 : 4;
     const lab = i => i < reg || /baseball/.test(src) ? i + 1 : i === reg ? 'OT' : /hockey/.test(src) ? 'SO' : 'OT' + (i - reg + 1);
     const line = per > 1 ? `<table class="ls"><tr><th></th>${Array.from({ length: per }, (_, i) => `<th>${lab(i)}</th>`).join('')}<th>Total</th></tr>${ts.map(t => `<tr><td>${esc((t.team && t.team.abbreviation) || nm(t))}</td>${Array.from({ length: per }, (_, i) => { const x = (t.linescores || [])[i]; return `<td>${esc(x ? (x.displayValue !== undefined ? x.displayValue : x.value) : '')}</td>`; }).join('')}<td>${esc(t.score || 0)}</td></tr>`).join('')}</table>` : '';
     const lead = (d.leaders || []).map(l => { const cs = (l.leaders || []).filter(x => x.leaders && x.leaders[0]).slice(0, 3); return cs.length ? `<div class="h2" style="margin-top:1.1rem;font-size:1.7rem">${esc((l.team && (l.team.nickname || l.team.name || l.team.displayName)) || '')}</div>${cs.map(x => `<div class="para" style="margin:0 0 .3rem;font-size:1.5rem">${esc(x.displayName || x.name)}: <b style="font-weight:600">${esc((x.leaders[0].athlete && x.leaders[0].athlete.displayName) || '')}</b>, ${esc(x.leaders[0].displayValue || '')}</div>`).join('')}` : ''; }).join('');
