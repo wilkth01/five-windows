@@ -262,7 +262,7 @@ main { flex: 1 1 auto; min-height: 0; display: flex; padding: .2rem 1.6rem 1.6re
 .vc.wn { border-left: .55rem solid #FFB92E; padding-left: 1.3rem; } .vc.wn .rn { -webkit-line-clamp: 2; } .vc.wn .para { margin: .6rem 0 0; }
 .help .hc { display: flex; } .help .hc > div { flex: 1; min-width: 0; } .help .hc > div + div { margin-left: 2.2rem; }
 .help .rh { font-size: 1.75rem; font-weight: 600; margin: .7rem 0 .2rem; } .help .stp { display: flex; font-size: 1.6rem; line-height: 1.36; padding: .6rem 0; border-top: 1px solid var(--rule); } .help .stp .n { flex: 0 0 2rem; font-weight: 600; color: var(--mark); } .help b { font-weight: 600; }
-.pane.pdf { flex: 1; background: #fff; color: #12302F; padding: 1.2rem 30px; } .pdf .pg { margin: 0 auto 1.6rem; } .pdf .pg canvas { display: block; width: 100%; height: 100%; }
+.pane.pdf { flex: 1; background: #fff; color: #12302F; padding: 1.2rem 30px; } .pdf .pg { margin: 0 auto 1.6rem; } .pdf .more0 { margin: 1.2rem auto 1.2rem; padding-top: 1rem; border-top: 2px solid #C6D5D2; font-size: 1.5rem; color: #48625F; } .pdf .pg canvas { display: block; width: 100%; height: 100%; }
 #strip.tight .go { font-size: 1.38rem; padding: 0 .85rem; margin-left: .6rem; } #strip.tight .go svg { width: 1.6rem; height: 1.6rem; margin-right: .4rem; } #strip.tight .go i { margin-left: .4rem; font-size: 1.2rem; }
 
 /* birthday */
@@ -1586,14 +1586,28 @@ function pdfBytes(id) {
 const pdfZoomNow = () => Math.max(.5, Math.min(1, +load_(STORE + ':pdfz', .75) || .75));
 function pdfClose() { const p = S.pdf; S.pdf = null; if (p) { if (p.io) p.io.disconnect(); if (p.doc) p.doc.destroy().catch(() => {}); } }
 // The part of a page that has something on it, as fractions of the page
-async function pdfInk(page) {
+async function pdfInk(page, cut) { // cut: where a printed date or page number begins, top and bottom
   const v = page.getViewport({ scale: 1 }), k = Math.min(240 / v.width, 2400 / v.height), w = Math.max(1, Math.round(v.width * k)), h = Math.max(1, Math.round(v.height * k));
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true, alpha: false });
   await page.render({ canvasContext: g, viewport: page.getViewport({ scale: k }) }).promise;
   const d = g.getImageData(0, 0, w, h).data; let x0 = w, x1 = -1, y0 = h, y1 = -1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (d[i] < 236 || d[i + 1] < 236 || d[i + 2] < 236) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  for (let y = Math.ceil(cut[0] * h), ye = Math.floor(cut[1] * h); y < ye; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (d[i] < 236 || d[i + 1] < 236 || d[i + 2] < 236) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
   c.width = c.height = 0;
-  return x1 < 0 ? null : { x0: Math.max(0, x0 / w - .015), x1: Math.min(1, (x1 + 1) / w + .015), y0: Math.max(0, y0 / h - 4 / h), y1: Math.min(1, (y1 + 1) / h + 4 / h) };
+  return x1 < 0 || (y1 - y0) / h * v.height < 14 ? null : { x0: Math.max(0, x0 / w - .015), x1: Math.min(1, (x1 + 1) / w + .015), y0: Math.max(0, y0 / h - 4 / h), y1: Math.min(1, (y1 + 1) / h + 4 / h) };
+}
+// What a page's words say about it: is the ingredient list on it, and are there printed date or page-number lines to trim?
+async function pdfWords(page) {
+  const out = { list: false, cut: [0, 1] };
+  try {
+    const H = page.getViewport({ scale: 1 }).height, rows = {}, tc = await page.getTextContent();
+    tc.items.forEach(i => { if (i.str && i.str.trim()) { const y = Math.round(i.transform[5] / 3) * 3, r = rows[y] = rows[y] || { s: '', y: i.transform[5], h: i.height || 10 }; r.s += i.str + ' '; } });
+    Object.keys(rows).forEach(k => {
+      const r = rows[k], s = r.s.replace(/\s+/g, ' ').trim(), top = 1 - (r.y + r.h * 1.2) / H, low = 1 - (r.y - r.h * .4) / H;
+      if (/^(the )?ingredients( list)?\s*:?$/i.test(s) || /^ingredients\b.{0,24}$/i.test(s) && /\b(1x|2x|3x|us|metric|scale)\b/i.test(s)) out.list = true;
+      if (/\bpage \d+ of \d+\b|^\d+\s*\/\s*\d+$|^\d{1,2}\/\d{1,2}\/\d{2,4},? \d|^https?:\/\/\S+( \d+\/\d+)?$/i.test(s)) { if (top > .9) out.cut[1] = Math.min(out.cut[1], top); else if (low < .1) out.cut[0] = Math.max(out.cut[0], low); }
+    });
+  } catch (e) { /* no words, such as a scan: show it as it is */ }
+  return out;
 }
 async function viewPdf(r, back) {
   setView(r.title, '<div class="pane pdf"><div class="para">Opening the recipe…</div></div>', back);
@@ -1602,10 +1616,16 @@ async function viewPdf(r, back) {
     const got = await Promise.all([pdfReader(), pdfBytes(r.id)]); if (gone()) return;
     const doc = await got[0].getDocument({ data: got[1], isEvalSupported: false, disableFontFace: false, useSystemFonts: true, verbosity: 0 }).promise;
     if (gone()) { doc.destroy(); return; } me.doc = doc; me.pages = [];
-    for (let n = 1; n <= Math.min(doc.numPages, 40); n++) {
-      const page = await doc.getPage(n), ink = await pdfInk(page); if (gone()) return;
-      if (ink) me.pages.push({ page, ink });                       // blank pages are left out
-      if (me.pages.length === 1 && ink && doc.numPages > 1) pdfLay(me, box);   // show the first page while the rest are read
+    const all = []; let from = -1;
+    for (let n = 1; n <= Math.min(doc.numPages, 40); n++) { const page = await doc.getPage(n), w = await pdfWords(page); if (gone()) return; if (w.list && from < 0) from = n - 1; all.push({ page, cut: w.cut }); }
+    // A blog's story comes after the recipe instead of before it
+    const order = from > 0 ? all.slice(from).concat(all.slice(0, from)) : all;
+    for (let i = 0; i < order.length; i++) {
+      const ink = await pdfInk(order[i].page, order[i].cut); if (gone()) return;
+      if (!ink) continue;                                          // blank, or nothing but a page number
+      const rest = from > 0 && i >= all.length - from && !me.pages.some(p => p.rest || p.story);
+      me.pages.push({ page: order[i].page, ink, rest, story: from > 0 && i >= all.length - from });
+      if (me.pages.length === 1 && order.length > 1) pdfLay(me, box);   // show the first page while the others are read
     }
     if (!me.pages.length) throw new Error('blank');
     pdfLay(me, box); bumpIdle();
@@ -1631,6 +1651,7 @@ function pdfLay(me, box) {
     }).catch(() => {}).then(() => { el.busy = false; });
   }), { root: box, rootMargin: '900px 0px' });
   me.pages.forEach(p => {
+    if (p.rest) { const n = document.createElement('div'); n.className = 'more0'; n.style.width = W + 'px'; n.textContent = 'The rest of the web page'; box.appendChild(n); }
     const v = p.page.getViewport({ scale: 1 }), k = W / ((x1 - x0) * v.width), H = (p.ink.y1 - p.ink.y0) * v.height * k, sheet = document.createElement('div'); sheet.className = 'pg'; sheet.style.width = W + 'px';
     for (let y = 0; y < H; y += 1100) { const el = document.createElement('div'); el.h = Math.min(1100, Math.ceil(H - y)); el.pg = p.page; el.k = k; el.ox = x0 * v.width * k; el.oy = p.ink.y0 * v.height * k + y; el.style.height = el.h + 'px'; sheet.appendChild(el); me.io.observe(el); }
     box.appendChild(sheet);
@@ -1644,7 +1665,7 @@ const recipeHelp = () => { const p = load_(STORE + ':nohelp', {}); return recipe
 function viewPdfHelp(r, back) {
   const to = setting('mail_address', ''), site = r.site || 'That website', st = (n, t) => `<div class="stp"><span class="n">${n}</span><span>${t}</span></div>`, asked = recipeHelp().some(x => x.id === r.id);
   setView(r.title, `<div class="pane help" style="flex:67 1 0"><div class="para" style="font-size:1.75rem;margin-bottom:.5rem">${esc(cap(site))} doesn’t let the screen read its recipes. Send this one as a PDF and the whole recipe shows up here.</div><div class="hc"><div><div class="rh">On an iPhone or iPad</div>`
-    + st(1, 'Point the camera at the code to open the recipe in Safari.') + st(2, 'Tap <b>Share</b> (a square with an arrow). If you don’t see it, tap the three dots first.') + st(3, 'Tap <b>Options</b> near the top, choose <b>Reader PDF</b>, and go back. That leaves out the ads.') + st(4, 'Tap <b>Mail</b> and send it to the address shown here.')
+    + st(1, 'Point the camera at the code to open the recipe in Safari. If the page has a <b>Print</b> button, tap it first for a cleaner copy.') + st(2, 'Tap <b>Share</b> (a square with an arrow). If you don’t see it, tap the three dots first.') + st(3, 'Tap <b>Options</b> near the top, choose <b>Reader PDF</b>, and go back. That leaves out the ads.') + st(4, 'Tap <b>Mail</b> and send it to the address shown here.')
     + '</div><div><div class="rh">On a computer</div>' + st(1, 'Open the recipe and click the page’s own <b>Print</b> button. That leaves out the story and the ads.') + st(2, 'For the printer, choose <b>Save as PDF</b>.') + st(3, 'In <b>More settings</b>, turn off Headers and footers.') + st(4, 'Email the file to the address shown here.')
     + `</div></div></div><div class="pane" style="flex:33 1 0">${r.link ? qr(r.link, '17rem') : ''}<div class="para" style="margin-top:.8rem">${r.link ? 'Scan to open the recipe.' : ''}</div><div class="para" style="margin-bottom:.2rem">Send the PDF to</div><div class="para" style="font-size:1.7rem;font-weight:600;overflow-wrap:anywhere">${esc(to)}</div>${asked ? '<button class="pb" data-nohelp="1" style="background:none;color:var(--mark);padding-left:0;font-size:1.5rem">Stop reminding me</button>' : ''}</div>`, back);
   $('vtools').className = '';
