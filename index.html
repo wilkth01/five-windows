@@ -337,11 +337,17 @@ body.night #night { display: flex; } body.night #home { visibility: hidden; }
 #night .c { font-size: 15rem; font-weight: 400; line-height: 1; } #night .d { font-size: 3rem; }
 
 body.m1 .clouds, body.m1 .puff, body.m1 .exs > div, body.m1 #lights g, body.m1 #tw i, body.m2 .clouds.a { animation: none !important; }
-@media (orientation: portrait) { /* works if the frame is ever stood upright; sideways is the intended way */
+@media (orientation: portrait) { /* the frame stood upright */
   html { font-size: calc(1.02vh * var(--scale)); }
-  #hero { flex-basis: 33%; } #strip { flex-wrap: wrap; height: auto; padding-bottom: .4rem; } #strip .pl { flex: 1 0 28%; height: 3.4rem; } #strip .go { margin: .4rem .6rem .4rem 0; padding: .4rem 1.2rem; }
-  main { flex-direction: column; } #agenda { flex: 1.1 1 0; } #stage { flex: 1.25 1 0; } #launch { flex: 0 0 19rem; } #vbody { flex-direction: column; }
-  #right { width: 27rem; right: 1rem; } #clock { font-size: 7.4rem; } #date { font-size: 2.2rem; } #pnow .w b { font-size: 1.6rem; } #pnow .w { font-size: 1.4rem; margin-left: .8rem; }
+  #hero { flex-basis: 39%; } #greet { max-width: 52rem; overflow: hidden; } #clock { font-size: 8.6rem; } #date { font-size: 2.5rem; }
+  #right { left: 2.4rem; right: 2.4rem; top: 17.2rem; width: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.6rem; }
+  #pname { grid-column: 1 / 3; font-size: 2.3rem; } #pdays { margin: 0; align-self: center; } #pnow .t { font-size: 4.8rem; } #pnow .ic { width: 4rem; height: 4rem; } #pnow .w { font-size: 1.4rem; margin-left: .9rem; } #pnow .w b { font-size: 1.6rem; }
+  #left::before { width: 100vw; height: 34vh; background: radial-gradient(ellipse 90% 70% at 25% 35%, rgba(8,24,66,.42) 0%, rgba(8,24,66,.24) 50%, rgba(8,24,66,0) 100%); } #right::before { display: none; }
+  #strip, #strip.tight { flex-wrap: wrap; height: auto; padding: .2rem 1.2rem .3rem; } #strip .pl, #strip.tight .pl { flex: 1 0 18%; height: 3.5rem; padding: 0 .2rem; font-size: 1.1rem; } #strip .pl .ic, #strip.tight .pl .ic { width: 1.45rem; height: 1.45rem; margin-right: .3rem; } #strip .pl b, #strip.tight .pl b { margin-left: .3rem; }
+  #strip .go, #strip.tight .go { flex: 1 1 28%; justify-content: center; margin: .5rem .4rem; padding: .55rem 1rem; font-size: 1.55rem; }
+  main { flex-direction: column; } #agenda { flex: 1 1 0; } #aglist { width: 100%; } #stage { flex: 1.3 1 0; } #launch { flex: 0 0 14.6rem; } #vbody { flex-direction: column; }
+  #launch .rk { height: 13.4rem; width: 6rem; right: 2rem; } #launch .cd { margin: .6rem 0 0; } #launch .d { position: absolute; left: 25rem; bottom: 0; max-width: 20rem; font-size: 1.55rem !important; } #launch .say { max-width: 22rem; }
+  .vc .para { font-size: 1.5rem; } .vc .pb { margin-top: .8rem; padding: .45rem 1.2rem .5rem; } .pane.help { flex: 1 1 0 !important; } .pane.help + .pane { flex: 0 0 auto !important; } .pane.help + .pane .qr { width: 14rem !important; height: 14rem !important; }
 }
 </style>
 </head>
@@ -1612,7 +1618,7 @@ async function viewPdf(r, back) {
 function pdfLay(me, box) {
   if (me.io) me.io.disconnect();
   const at = box.scrollHeight > box.clientHeight ? box.scrollTop / box.scrollHeight : 0, x0 = Math.min(...me.pages.map(p => p.ink.x0)), x1 = Math.max(...me.pages.map(p => p.ink.x1));
-  const wide = Math.max(...me.pages.map(p => (x1 - x0) * p.page.getViewport({ scale: 1 }).width)), W = Math.round(Math.min(box.clientWidth - 60, wide * 4.1) * pdfZoomNow()), dpr = Math.min(1.5, window.devicePixelRatio || 1); box.innerHTML = '';
+  const wide = Math.max(...me.pages.map(p => (x1 - x0) * p.page.getViewport({ scale: 1 }).width)), W = Math.round(Math.min(box.clientWidth - 60, wide * 4.1) * Math.min(1, pdfZoomNow() * (innerHeight > innerWidth ? 1.3 : 1))), dpr = Math.min(1.5, window.devicePixelRatio || 1); box.innerHTML = '';
   me.io = new IntersectionObserver(es => es.forEach(e => {
     const el = e.target; el.near = e.isIntersecting;
     if (!el.near) { if (el.firstChild && !el.busy) { el.firstChild.width = 0; el.innerHTML = ''; } return; }
@@ -1638,8 +1644,8 @@ const recipeHelp = () => { const p = load_(STORE + ':nohelp', {}); return recipe
 function viewPdfHelp(r, back) {
   const to = setting('mail_address', ''), site = r.site || 'That website', st = (n, t) => `<div class="stp"><span class="n">${n}</span><span>${t}</span></div>`, asked = recipeHelp().some(x => x.id === r.id);
   setView(r.title, `<div class="pane help" style="flex:67 1 0"><div class="para" style="font-size:1.75rem;margin-bottom:.5rem">${esc(cap(site))} doesn’t let the screen read its recipes. Send this one as a PDF and the whole recipe shows up here.</div><div class="hc"><div><div class="rh">On an iPhone or iPad</div>`
-    + st(1, 'Point the camera at the code to open the recipe in Safari.') + st(2, 'Tap <b>Share</b> (a square with an arrow). If you don’t see it, tap the three dots first.') + st(3, 'Tap <b>Options</b> near the top, choose <b>Reader PDF</b>, and go back. That leaves out the ads.') + st(4, 'Tap <b>Mail</b> and send it to the address on the right.')
-    + '</div><div><div class="rh">On a computer</div>' + st(1, 'Open the recipe and click the page’s own <b>Print</b> button. That leaves out the story and the ads.') + st(2, 'For the printer, choose <b>Save as PDF</b>.') + st(3, 'In <b>More settings</b>, turn off Headers and footers.') + st(4, 'Email the file to the address on the right.')
+    + st(1, 'Point the camera at the code to open the recipe in Safari.') + st(2, 'Tap <b>Share</b> (a square with an arrow). If you don’t see it, tap the three dots first.') + st(3, 'Tap <b>Options</b> near the top, choose <b>Reader PDF</b>, and go back. That leaves out the ads.') + st(4, 'Tap <b>Mail</b> and send it to the address shown here.')
+    + '</div><div><div class="rh">On a computer</div>' + st(1, 'Open the recipe and click the page’s own <b>Print</b> button. That leaves out the story and the ads.') + st(2, 'For the printer, choose <b>Save as PDF</b>.') + st(3, 'In <b>More settings</b>, turn off Headers and footers.') + st(4, 'Email the file to the address shown here.')
     + `</div></div></div><div class="pane" style="flex:33 1 0">${r.link ? qr(r.link, '17rem') : ''}<div class="para" style="margin-top:.8rem">${r.link ? 'Scan to open the recipe.' : ''}</div><div class="para" style="margin-bottom:.2rem">Send the PDF to</div><div class="para" style="font-size:1.7rem;font-weight:600;overflow-wrap:anywhere">${esc(to)}</div>${asked ? '<button class="pb" data-nohelp="1" style="background:none;color:var(--mark);padding-left:0;font-size:1.5rem">Stop reminding me</button>' : ''}</div>`, back);
   $('vtools').className = '';
 }
@@ -1790,6 +1796,10 @@ setInterval(passersby, 97000); setTimeout(watchSpeed, 25000); setInterval(watchS
 // A fresh start every night at 3:15: picks up page updates and clears memory. Full animation gets another try each week.
 setInterval(() => { const d = new Date(); if (d.getHours() === 3 && d.getMinutes() === 15 && Date.now() - startedAt > 5 * MIN) { const m = load_(STORE + ':motion', null); if (m && Date.now() - m.t > 7 * DAY) localStorage.removeItem(STORE + ':motion'); location.reload(); } }, 50000);
 window.addEventListener('resize', () => { FX.kind = null; renderHome(); });
+let turned = 0;
+window.addEventListener('resize', () => { clearTimeout(turned); turned = setTimeout(() => { // the frame was turned: fit everything again
+  if (S.pdf && S.pdf.pages && S.pdf.pages.length) pdfLay(S.pdf, $('vbody').querySelector('.pdf')); if (S.base) { renderHome(true); if (V.open && V.kind === 'recipe') bumpIdle(); }
+}, 400); });
 })();
 </script>
 </body>
