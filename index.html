@@ -41,8 +41,9 @@ svg { display: block; }
 #stars i, #tw i { position: absolute; border-radius: 50%; background: #fff; }
 #tw i { animation: tw 4s ease-in-out infinite; }
 @keyframes tw { 50% { opacity: 0.25; } }
+#orb svg { overflow: visible; }
 #orb { left: 0; top: 0; width: 9vh; height: 9vh; margin: -4.5vh 0 0 -4.5vh; will-change: transform; }
-.clouds { left: 0; top: 0; width: 200%; height: 62%; will-change: transform; transition: opacity 3s; }
+.clouds { left: 0; top: 0; width: 351.8vh; height: 62%; will-change: transform; transition: opacity 3s; }
 .clouds svg { width: 100%; height: 100%; }
 .clouds.a { animation: drift 210s linear infinite; }
 .clouds.b { animation: drift 130s linear infinite; }
@@ -337,6 +338,11 @@ body.night #night { display: flex; } body.night #home { visibility: hidden; }
 #night .c { font-size: 15rem; font-weight: 400; line-height: 1; } #night .d { font-size: 3rem; }
 
 body.m1 .clouds, body.m1 .puff, body.m1 .exs > div, body.m1 #lights g, body.m1 #tw i, body.m2 .clouds.a { animation: none !important; }
+/* ---------- the trip countdown ---------- */
+.trp { flex: 1; display: flex; min-height: 0; } .trp .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; } .trp .nb { font-size: 7rem; font-weight: 600; line-height: .86; letter-spacing: -.02em; color: var(--mark); } .trp .wd { font-size: 2.5rem; font-weight: 600; line-height: 1.12; margin-top: .3rem; } .trp .sb { font-size: 1.55rem; color: var(--sub); line-height: 1.28; margin-top: .4rem; }
+.trp .pc0 { flex: 0 0 48%; margin-left: 1.2rem; border-radius: .5rem; overflow: hidden; } .trp .pc0 svg { width: 100%; height: 100%; display: block; }
+.pane.tpic { padding: 0; position: relative; overflow: hidden; } .tpic > svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .tov { position: absolute; left: 0; right: 0; top: 0; padding: 1.8rem 2rem 4rem; background: linear-gradient(rgba(14,34,74,.72), rgba(14,34,74,.5) 60%, rgba(14,34,74,0)); color: #fff; text-shadow: 0 .1rem .5rem rgba(10,24,56,.75); } .tov .k { font-size: 2.3rem; font-weight: 600; } .tov .kk { font-size: 3.4rem; font-weight: 600; line-height: 1.1; } .tov .cd { display: flex; margin-top: .7rem; } .tov .cd b { font-size: 5.6rem; color: #FFE08A; } .tov .cd span { font-size: 1.6rem; color: #fff; } .tov .cd div { margin-right: 2rem; }
+.tday { display: flex; border-top: 1px solid var(--rule); padding: .8rem 0; } .tday .td { flex: 0 0 7rem; font-size: 1.4rem; color: var(--sub); line-height: 1.3; } .tday .td b { display: block; font-size: 1.7rem; color: var(--ink); font-weight: 600; } .tday .n { font-size: 1.85rem; font-weight: 600; line-height: 1.2; } .tday .t { font-size: 1.5rem; line-height: 1.3; margin-top: .15rem; } .tday.on { background: var(--mark); margin: 0 -1rem; padding: .8rem 1rem; border-radius: .4rem; color: var(--panel); } .tday.on .td, .tday.on .td b { color: inherit; }
 /* ---------- calendar: buttons, week and day ---------- */
 #vcal { display: flex; flex: 0 0 auto; } #vcal:empty { display: none; } #vcal .sg, #vcal .mv { display: flex; } #vcal .mv { margin-left: 2.4rem; }
 #vcal .btn { justify-content: center; min-width: 5rem; } #vcal .btn.on { background: var(--panel); color: var(--ink); } #vcal .btn:disabled { opacity: .35; } #vcal .ar svg { width: 2rem; height: 2rem; display: block; }
@@ -351,17 +357,18 @@ body.m1 .clouds, body.m1 .puff, body.m1 .exs > div, body.m1 #lights g, body.m1 #
 .dv .tb { position: absolute; left: 7.8rem; right: 0; top: 0; bottom: 0; } .dv .bk { position: absolute; box-sizing: border-box; padding: 1px .4rem 1px 0; } .dv .bk > div { box-sizing: border-box; height: 100%; overflow: hidden; background: var(--mark); color: var(--panel); border-radius: .3rem; padding: .25rem .9rem; font-size: 1.6rem; line-height: 1.3; } .dv .bk b { font-weight: 600; margin-right: .6rem; } .dv .bk span { font-size: 1.4rem; white-space: nowrap; }
 .dv .nl { position: absolute; left: 7.2rem; right: 0; border-top: .2rem solid var(--hot); }
 @media (orientation: portrait) { /* the frame stood upright */
+  .pane.tpic { flex: 0 0 36% !important; } .trp .nb { font-size: 6rem; } .trp .pc0 { flex-basis: 44%; }
   #vcal { flex: 1 0 100%; justify-content: space-between; margin-top: 1rem; } #vcal .mv { margin-left: 0; } #vhead.cal { flex-wrap: wrap; }
   .wk0 { display: flex; flex-direction: column; } .wk0 button { flex: 1 0 auto; flex-direction: row; border-left: 0; border-top: 1px solid var(--rule); padding: .8rem .4rem; } .wk0 button:first-child { border-top: 0; } .wk0 .wh { flex: 0 0 6.4rem; } .wk0 .wv { flex: 1; min-width: 0; } .wk0 .we { border-top: 0; border-left: .3rem solid var(--mark); padding: 0 0 0 .9rem; margin: .2rem 0 .8rem; font-size: 1.7rem; }
   html { font-size: calc(1.02vh * var(--scale)); }
-  #hero { flex-basis: 39%; } #greet { max-width: 53rem; overflow: hidden; font-size: 1.55rem; } #greet .tag { font-size: 1.3rem; } #clock { font-size: 8.6rem; } #date { font-size: 2.5rem; }
+  #hero { flex-basis: 39%; } .clouds { width: 277.2vh; } .clouds.a { animation-duration: 320s; } .clouds.b { animation-duration: 200s; } #greet { max-width: 53rem; overflow: hidden; font-size: 1.55rem; } #greet .tag { font-size: 1.3rem; } #clock { font-size: 8.6rem; } #date { font-size: 2.5rem; }
   #right { left: 2.4rem; right: 2.4rem; top: 17.2rem; width: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.6rem; }
   #pname { grid-column: 1 / 3; font-size: 2.3rem; } #pdays { margin: 0; align-self: center; } #pnow .t { font-size: 4.8rem; } #pnow .ic { width: 4rem; height: 4rem; } #pnow .w { font-size: 1.4rem; margin-left: .9rem; } #pnow .w b { font-size: 1.6rem; }
   #left::before { width: 100vw; height: 34vh; background: radial-gradient(ellipse 90% 70% at 25% 35%, rgba(8,24,66,.42) 0%, rgba(8,24,66,.24) 50%, rgba(8,24,66,0) 100%); } #right::before { display: none; }
   #strip, #strip.tight { flex-wrap: wrap; height: auto; padding: .2rem 1.2rem .3rem; } #strip .pl, #strip.tight .pl { flex: 1 0 18%; height: 3.5rem; padding: 0 .2rem; font-size: 1.1rem; } #strip .pl .ic, #strip.tight .pl .ic { width: 1.45rem; height: 1.45rem; margin-right: .3rem; } #strip .pl b, #strip.tight .pl b { margin-left: .3rem; }
   #strip .go, #strip.tight .go { flex: 1 1 28%; justify-content: center; margin: .5rem .4rem; padding: .55rem 1rem; font-size: 1.55rem; }
   main { flex-direction: column; } #agenda { flex: 1 1 0; } #aglist { width: 100%; } #stage { flex: 1.3 1 0; } #launch { flex: 0 0 14.6rem; } #vbody { flex-direction: column; }
-  #launch .rk { height: 13.4rem; width: 6rem; right: 2rem; } #launch .cd { margin: .6rem 0 0; } #launch .d { position: absolute; left: 25rem; bottom: 0; max-width: 20rem; font-size: 1.55rem !important; } #launch .say { max-width: 22rem; }
+  #launch .rk { height: 13.4rem; width: 6rem; right: 2rem; } #launch .cd { margin: .6rem 0 0; } #launch .d { position: absolute; left: 25rem; bottom: 0; max-width: 17.5rem; font-size: 1.55rem !important; } #launch .say { max-width: 22rem; }
   .pane.send { flex: 0 0 auto !important; } .pane.send .qr { width: 12rem !important; height: 12rem !important; }
   .vc .para { font-size: 1.5rem; } .vc .pb { margin-top: .8rem; padding: .45rem 1.2rem .5rem; } .pane.help { flex: 1 1 0 !important; } .pane.help + .pane { flex: 0 0 auto !important; } .pane.help + .pane .qr { width: 14rem !important; height: 14rem !important; }
 }
@@ -498,6 +505,7 @@ function lightVars(L) {
   const v = { far: L.far, mid: L.mid, near: L.near, tree: mix(mix('#1E4A41', L.near, .12), '#0A0F2C', d * .85),
     trim: tint('#F6F1E6'), red: tint('#A63D2F'), wall: tint('#DCCFB8'), brick: tint('#9C5B45'), stone: tint('#9A9A94'),
     roof: L.snow ? sn : tint('#4A5259'), water: L.ice ? mix(mix(L.s[1], L.near, .2), sn, .62) : mix(L.s[1], L.near, .28), glint: L.s[2], capc: sn,
+    hl: mix('#FFF6E2', '#6C7BC4', d), sh: mix('#0C2238', '#03061A', d), bark: tint('#4A3A30'), leaf: mix(mix('#1E4A41', L.snow ? '#7FA0A0' : '#8FB56A', .42), '#1A2354', d * .85), sno: L.snow ? 1 : 0,
     lamp: '#FFD98A', lampo: d > .3 ? Math.min(1, (d - .3) * 2.2).toFixed(2) : 0 };
   return Object.keys(v).map(k => '--' + k + ':' + v[k]).join(';');
 }
@@ -564,125 +572,280 @@ const UI = {
 /* plus small things that move. Drawn for a 1920 x 540 window.          */
 /* ==================================================================== */
 function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
-// A long rolling ridge from a few sine waves
-function ridge(seed, y, amp, waves, cls) {
-  const r = rng(seed), ph = [r() * 6, r() * 6, r() * 6]; let d = 'M0 540';
-  for (let x = 0; x <= 1920; x += 40) {
-    const u = x / 1920 * Math.PI * 2;
-    d += `L${x} ${(y + amp * (.6 * Math.sin(u * waves + ph[0]) + .28 * Math.sin(u * waves * 2.3 + ph[1]) + .12 * Math.sin(u * waves * 5.1 + ph[2]))).toFixed(1)}`;
+/* ---------- drawing helpers: every shape gets light from the left, shadow on the right and a little texture ---------- */
+const f1 = v => +v.toFixed(1);
+const SH = (d, o) => `<path d="${d}" fill="var(--sh)" opacity="${o}"/>`, HI = (d, o) => `<path d="${d}" fill="var(--hl)" opacity="${o}"/>`;
+const LN = (d, c, w, o) => `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const GR = (d, id, o) => `<path d="${d}" fill="url(#${id})"${o ? ` opacity="${o}"` : ''}/>`;
+const bx = (x, y, w, h) => `M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`;
+const ci = (x, y, r) => `M${f1(x - r)} ${f1(y)}a${f1(r)} ${f1(r)} 0 1 0 ${f1(2 * r)} 0a${f1(r)} ${f1(r)} 0 1 0 ${f1(-2 * r)} 0Z`;
+const el = (x, y, a, b) => `M${f1(x - a)} ${f1(y)}a${f1(a)} ${f1(b)} 0 1 0 ${f1(2 * a)} 0a${f1(a)} ${f1(b)} 0 1 0 ${f1(-2 * a)} 0Z`;
+// Shading that works in any light: white and navy, see-through. Kept once on the page and copied into stand-alone pictures.
+const grad = (id, dir, ...st) => `<linearGradient id="${id}" ${dir === 'h' ? 'x1="0" y1="0" x2="1" y2="0"' : 'x1="0" y1="0" x2="0" y2="1"'}>${st.map(s => `<stop offset="${s[0]}" stop-color="${s[1] ? '#0B1C33' : '#FFFFFF'}" stop-opacity="${s[2]}"/>`).join('')}</linearGradient>`;
+const DEFS = '<defs>' + grad('gHill', 'v', [0, 0, .2], [.2, 0, 0], [.21, 1, 0], [1, 1, .34]) + grad('gFar', 'v', [0, 1, .14], [.3, 1, 0], [.31, 0, 0], [.62, 0, .3], [1, 0, .3]) + grad('gMid', 'v', [0, 0, .12], [.25, 0, 0], [.26, 1, 0], [1, 1, .22])
+  + grad('gWater', 'v', [0, 0, .34], [.3, 0, .05], [.31, 1, 0], [1, 1, .36]) + grad('gWall', 'h', [0, 0, .16], [.45, 0, 0], [.46, 1, 0], [1, 1, .2]) + grad('gRoof', 'v', [0, 0, .24], [.5, 0, 0], [.51, 1, 0], [1, 1, .2]) + grad('gMist', 'v', [0, 0, 0], [1, 0, .42]) + '</defs>';
+if (document.body) document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + DEFS + '</svg>');
+
+// A long rolling ridge from a few sine waves, with spurs running down it; o.tex gives it a crest of far-off treetops
+function ridge(seed, y, amp, waves, cls, o) {
+  o = o || {}; const r = rng(seed), ph = [r() * 6, r() * 6, r() * 6], q = rng(seed + 400);
+  const at = x => { const u = x / 1920 * Math.PI * 2; return y + amp * (.6 * Math.sin(u * waves + ph[0]) + .28 * Math.sin(u * waves * 2.3 + ph[1]) + .12 * Math.sin(u * waves * 5.1 + ph[2])); };
+  let d = 'M0 540'; const t = o.tex || 0;
+  if (t) for (let x = 0; x <= 1920; x += 8) d += `L${x} ${f1(at(x) - (x / 8 % 2 ? t * (.35 + q() * .8) : 0))}`; else for (let x = 0; x <= 1920; x += 40) d += `L${x} ${f1(at(x))}`;
+  d += 'L1920 540Z'; let sp = '', lit = '';
+  for (let i = 0, n = o.spurs == null ? 13 : o.spurs; i < n; i++) {
+    const x = 1920 * (i + q()) / n, y0 = at(x) + 5, w = (q() < .5 ? -1 : 1) * (130 + q() * 150), h = 26 + q() * 34;
+    const s = `M${f1(x)} ${f1(y0)}C${f1(x + w * .22)} ${f1(y0 + h * .2)} ${f1(x + w * .55)} ${f1(y0 + h * .75)} ${f1(x + w)} ${f1(y0 + h)}C${f1(x + w * .62)} ${f1(y0 + h * 1.12)} ${f1(x + w * .2)} ${f1(y0 + h * .8)} ${f1(x)} ${f1(y0)}Z`;
+    if (w > 0) sp += s; else lit += s;
   }
-  return `<path d="${d}L1920 540Z" fill="var(--${cls})"/>`;
+  return `<path d="${d}" fill="var(--${cls})"/>` + GR(d, o.g || (cls === 'far' ? 'gFar' : 'gMid')) + SH(sp, .055) + HI(lit, .07);
 }
-const pine = (x, y, h, c) => `<path d="M${x} ${y - h}L${x + h * .17} ${y - h * .62}H${x + h * .08}L${x + h * .25} ${y - h * .33}H${x + h * .11}L${x + h * .32} ${y}H${x - h * .32}L${x - h * .11} ${y - h * .33}H${x - h * .25}L${x - h * .08} ${y - h * .62}H${x - h * .17}Z" fill="var(--${c || 'tree'})"/>`;
-function pines(seed, x0, x1, y, h, n, c) { const r = rng(seed); let s = ''; for (let i = 0; i < n; i++) s += pine(Math.round(x0 + (x1 - x0) * (i + r() * .8) / n), Math.round(y + (r() - .5) * 8), Math.round(h * (.62 + r() * .6)), c); return s; }
-const oak = (x, y, r, c) => `<rect x="${x - r * .09}" y="${y - r * .9}" width="${r * .18}" height="${r * .95}" fill="var(--tree)"/><g fill="var(--${c || 'tree'})"><circle cx="${x}" cy="${y - r * 1.55}" r="${r * .78}"/><circle cx="${x - r * .58}" cy="${y - r * 1.12}" r="${r * .56}"/><circle cx="${x + r * .6}" cy="${y - r * 1.15}" r="${r * .58}"/></g>`;
+// Evergreens: ragged boughs, a lit side and a shaded side, snow when there is some. A whole stand is only a few shapes.
+function pineBits(x, y, h, r) {
+  const n = h > 90 ? 8 : h > 56 ? 6 : h > 34 ? 5 : 3, L = [], Rt = [];
+  for (let i = 0; i < n; i++) { const u = (i + 1) / n, w = h * (.045 + .27 * Math.pow(u, .92)), yy = y - h + h * .95 * u; L.push([w * (.86 + r() * .28), yy + (r() - .5) * h * .03]); Rt.push([w * (.86 + r() * .28), yy + (r() - .5) * h * .03]); }
+  const notch = (a, i) => i < n - 1 ? [a[i][0] * .5, a[i][1] - h * .025] : [h * .035, a[i][1] - h * .02];
+  let right = '', left = '', snow = '';
+  Rt.forEach((p, i) => { const k = notch(Rt, i); right += `L${f1(x + p[0])} ${f1(p[1])}L${f1(x + k[0])} ${f1(k[1])}`; });
+  for (let i = n - 1; i >= 0; i--) { const k = notch(L, i); left += `L${f1(x - k[0])} ${f1(k[1])}L${f1(x - L[i][0])} ${f1(L[i][1])}`; }
+  for (let i = 0; i < n; i++) { const up = i ? L[i - 1][1] : y - h, a = L[i], b = Rt[i], t = h * .035; snow += `M${f1(x - a[0])} ${f1(a[1])}L${f1(x - a[0] * .34)} ${f1(up + (a[1] - up) * .3)}L${f1(x - a[0] * .22)} ${f1(up + (a[1] - up) * .55)}L${f1(x - a[0] * .6)} ${f1(a[1] - t * .4)}Z`; if (i % 2) snow += `M${f1(x + b[0])} ${f1(b[1])}L${f1(x + b[0] * .4)} ${f1(up + (b[1] - up) * .4)}L${f1(x + b[0] * .55)} ${f1(b[1] - t * .5)}Z`; }
+  const trunk = h > 34 ? `M${f1(x - h * .028)} ${f1(y)}V${f1(y - h * .1)}H${f1(x + h * .028)}V${f1(y)}Z` : '';
+  return { body: `M${f1(x)} ${f1(y - h)}${right}${left}Z` + trunk, shade: `M${f1(x)} ${f1(y - h)}${right}L${f1(x)} ${f1(y - h * .08)}Z`, snow, foot: h > 34 ? el(x + h * .1, y, h * .3, h * .028) : '' };
+}
+function stand(list, c, r) {
+  let b = '', s = '', n = '', f = '';
+  list.forEach(t => { const q = pineBits(t[0], t[1], t[2], r); b += q.body; s += q.shade; n += q.snow; f += q.foot; });
+  return (f ? SH(f, .16) : '') + `<path d="${b}" fill="var(--${c || 'tree'})"/>` + SH(s, .26) + `<path d="${n}" fill="var(--capc)" style="opacity:var(--sno)"/>`;
+}
+const pine = (x, y, h, c) => stand([[x, y, h]], c, rng(Math.round(x * 7 + h)));
+function pines(seed, x0, x1, y, h, n, c) { const r = rng(seed), l = []; for (let i = 0; i < n; i++) l.push([Math.round(x0 + (x1 - x0) * (i + r() * .8) / n), Math.round(y + (r() - .5) * 8), Math.round(h * (.62 + r() * .6))]); return stand(l, c, rng(seed + 70)); }
+// Broad trees: a crown of many leafy clumps, lit from the upper left
+function oaks(list, c) {
+  let tr = '', cr = '', lo = '', up = '', dot = '', dk = '', sn = '', ft = '';
+  list.forEach(([x, y, r], k) => {
+    const q = rng(Math.round(x * 3 + r * 11 + k)), blob = [[0, -1.55, .7], [-.58, -1.14, .5], [.6, -1.17, .52], [-.34, -1.86, .42], [.38, -1.84, .42], [0, -1.02, .5], [-.9, -1.28, .3], [.92, -1.36, .3], [0, -2.1, .34], [-.72, -1.62, .34], [.76, -1.68, .33]];
+    tr += `M${f1(x - r * .1)} ${f1(y)}C${f1(x - r * .05)} ${f1(y - r * .5)} ${f1(x - r * .08)} ${f1(y - r * .8)} ${f1(x - r * .3)} ${f1(y - r * 1.1)}H${f1(x + r * .3)}C${f1(x + r * .08)} ${f1(y - r * .8)} ${f1(x + r * .06)} ${f1(y - r * .5)} ${f1(x + r * .13)} ${f1(y)}Z`;
+    blob.forEach(b => { cr += ci(x + b[0] * r, y + b[1] * r, b[2] * r); });
+    lo += ci(x + r * .5, y - r * 1.08, r * .44) + ci(x + r * .06, y - r * .98, r * .4) + ci(x + r * .78, y - r * 1.4, r * .28) + ci(x + r * .34, y - r * 1.46, r * .3);
+    up += ci(x - r * .3, y - r * 1.82, r * .34) + ci(x - r * .62, y - r * 1.34, r * .32) + ci(x + r * .16, y - r * 2.02, r * .24) + ci(x - r * .06, y - r * 1.5, r * .24);
+    for (let i = 0; i < 16; i++) { const a = q() * 6.28, m = Math.sqrt(q()) * .82, px = x + Math.cos(a) * m * r, py = y - r * 1.5 + Math.sin(a) * m * r * .78, s = r * (.05 + q() * .06); if (px + py * .5 < x + (y - r * 1.5) * .5) dot += ci(px, py, s); else dk += ci(px, py, s); }
+    [[-.34, -1.86, .42], [.38, -1.84, .42], [0, -2.1, .34], [-.9, -1.28, .3], [.92, -1.36, .3], [-.05, -1.45, .4]].forEach(b => { const a = b[2] * r, X = x + b[0] * r, Y = y + b[1] * r; sn += `M${f1(X - a * .86)} ${f1(Y - a * .5)}A${f1(a)} ${f1(a)} 0 0 1 ${f1(X + a * .86)} ${f1(Y - a * .5)}Q${f1(X)} ${f1(Y - a * .42)} ${f1(X - a * .86)} ${f1(Y - a * .5)}Z`; });
+    ft += el(x + r * .25, y, r * .95, r * .09);
+  });
+  const col = `var(--${c || 'tree'})`;
+  return SH(ft, .18) + `<path d="${tr}" fill="var(--bark)"/><path d="${cr}" fill="${col}"/>` + SH(lo, .2) + `<path d="${up}" fill="var(--leaf)" opacity=".5"/><path d="${dot}" fill="var(--leaf)" opacity=".6"/>` + SH(dk, .18) + `<path d="${sn}" fill="var(--capc)" style="opacity:var(--sno)"/>`;
+}
+const oak = (x, y, r, c) => oaks([[x, y, r]], c);
 const R = (x, y, w, h, c, o) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--${c})"${o ? ' ' + o : ''}/>`;
 const P = (d, c, o) => `<path d="${d}" fill="var(--${c})"${o ? ' ' + o : ''}/>`;
-// A window: dark glass by day, lamplight after dark
-const win = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#26364A" opacity=".75"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--lamp)" style="opacity:var(--lampo)"/>`;
-function house(x, y, w, h, wall, o) { // front gable or side roof, base at y
-  o = o || {}; const rh = o.rh || w * .42; let s = '';
-  if (o.chim) s += R(x + w * .72, y - h - rh * 1.02, w * .09, rh * .9, 'brick');
-  s += R(x, y - h, w, h, wall);
-  s += o.side ? P(`M${x - w * .06} ${y - h}L${x + w * .1} ${y - h - rh * .8}H${x + w * .9}L${x + w * 1.06} ${y - h}Z`, 'roof') : P(`M${x} ${y - h}L${x + w / 2} ${y - h - rh}L${x + w} ${y - h}Z`, wall) + P(`M${x - w * .08} ${y - h + 4}L${x + w / 2} ${y - h - rh - 6}L${x + w * 1.08} ${y - h + 4}L${x + w * 1.0} ${y - h + 6}L${x + w / 2} ${y - h - rh + 8}L${x} ${y - h + 6}Z`, 'roof');
-  const n = o.n || 3, ww = w / (n * 2 + 1), rows = o.rows || 1;
-  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) s += win((x + ww * (i * 2 + 1)).toFixed(1), (y - h + h * (.14 + r * .86 / rows)).toFixed(1), ww.toFixed(1), (h * .42 / rows).toFixed(1));
-  if (!o.side && !o.nowin) s += win((x + w / 2 - ww * .4).toFixed(1), (y - h - rh * .5).toFixed(1), (ww * .8).toFixed(1), (rh * .28).toFixed(1));
-  return s;
+// Windows: a frame, glass with a glint, panes and a sill by day; lamplight after dark
+function wins(list, frame) {
+  let fr = '', gl = '', sh = '', mu = '', si = '';
+  list.forEach(([x, y, w, h]) => {
+    x = +x; y = +y; w = +w; h = +h; const b = Math.max(1.1, Math.min(w, h) * .11);
+    fr += bx(x - b, y - b, w + 2 * b, h + 2 * b); gl += bx(x, y, w, h); sh += `M${f1(x)} ${f1(y)}h${f1(w * .62)}L${f1(x)} ${f1(y + h * .6)}Z`; si += bx(x - b * 1.8, y + h + b * .6, w + b * 3.6, b * 1.3);
+    if (w > 6) mu += `M${f1(x + w / 2)} ${f1(y)}v${f1(h)}`; if (h > 7) mu += `M${f1(x)} ${f1(y + h * .48)}h${f1(w)}`;
+  });
+  return P(fr, frame || 'trim') + `<path d="${gl}" fill="#24364C"/>` + HI(sh, .16) + `<path d="${gl}" fill="var(--lamp)" style="opacity:var(--lampo)"/>` + LN(mu, frame || 'trim', 1.1, .85) + P(si, frame || 'trim') + SH(si, .18);
 }
-const ripples = (seed, y0, y1, n, x0, x1) => { const r = rng(seed); let s = ''; for (let i = 0; i < n; i++) { const y = y0 + (y1 - y0) * i / n, w = 40 + r() * 170; s += `<rect x="${(x0 + r() * (x1 - x0 - w)).toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(1.5 + i / n * 2.4).toFixed(1)}" rx="1.5" fill="var(--glint)" opacity="${(.25 + r() * .4).toFixed(2)}"/>`; } return s; };
+const win = (x, y, w, h) => wins([[x, y, w, h]]);
+// Boards, or courses of brick and stone
+const boards = (x, y, w, h, step) => { let d = ''; for (let t = y + step; t < y + h - 1; t += step) d += `M${f1(x)} ${f1(t)}h${f1(w)}`; return LN(d, 'sh', .9, .16); };
+function courses(x, y, w, h, stone) {
+  const q = rng(Math.round(x * 5 + y + w)), rh = stone ? 7 : 4.4; let d = '', a = '', b = '';
+  for (let t = y, i = 0; t < y + h - 2; t += rh, i++) { if (t > y) d += `M${f1(x)} ${f1(t)}h${f1(w)}`; for (let k = 0; k < w / (stone ? 34 : 40); k++) { const bw = stone ? 9 + q() * 9 : 7 + q() * 5, X = x + q() * (w - bw), g = bx(X, t + .5, bw, Math.min(rh - 1, y + h - t - 1)); if (q() < .5) a += g; else b += g; } }
+  return LN(d, 'sh', .7, .13) + HI(a, .13) + SH(b, .15);
+}
+const face = (x, y, w, h, wall) => (/stone|brick/.test(wall) ? courses(x, y, w, h, wall === 'stone') : boards(x, y, w, h, 5)) + GR(bx(x, y, w, h), 'gWall');
+function chimney(x, y, w, h) { return R(f1(x), f1(y), f1(w), f1(h), 'brick') + courses(x, y, w, h) + SH(bx(x + w * .62, y, w * .38, h), .22) + R(f1(x - 1.5), f1(y - 2), f1(w + 3), 3.4, 'stone') + P(bx(x - 1.5, y - 4, w + 3, 2.6), 'capc', 'style="opacity:var(--sno)"'); }
+function house(x, y, w, h, wall, o) { // front gable or side roof, base at y
+  o = o || {}; const rh = o.rh || w * .42, mx = x + w / 2, n = o.n || 3, ww = w / (n * 2 + 1), rows = o.rows || 1, fr = wall === 'trim' ? 'stone' : 'trim'; let s = SH(el(x + w * .56, y + 1, w * .62, Math.max(3, w * .035)), .22);
+  if (o.chim) s += chimney(x + w * .72, y - h - rh * 1.02, w * .09, rh * .9);
+  s += R(x, y - h, w, h, wall) + face(x, y - h, w, h, wall);
+  if (o.side) {
+    const e = y - h, t = e - rh * .8, a = [x - w * .06, x + w * .1, x + w * .9, x + w * 1.06], d = `M${f1(a[0])} ${f1(e)}L${f1(a[1])} ${f1(t)}H${f1(a[2])}L${f1(a[3])} ${f1(e)}Z`; let l = '';
+    for (let k = 1; k < 6; k++) { const u = k / 6; l += `M${f1(a[1] + (a[0] - a[1]) * u)} ${f1(t + (e - t) * u)}H${f1(a[2] + (a[3] - a[2]) * u)}`; }
+    s += SH(bx(x, e, w, Math.min(7, h * .1)), .28) + P(d, 'roof') + GR(d, 'gRoof') + LN(l, 'sh', .9, .2) + LN(`M${f1(a[1])} ${f1(t)}H${f1(a[2])}`, 'hl', 1.6, .4) + LN(`M${f1(a[0])} ${f1(e + .8)}H${f1(a[3])}`, fr, 1.8, .9);
+  } else {
+    const e = y - h, g = `M${x} ${e}L${mx} ${f1(e - rh)}L${x + w} ${e}Z`;
+    s += P(g, wall) + GR(g, 'gWall') + SH(`M${x} ${e + 5}L${mx} ${f1(e - rh + 7)}L${x + w} ${e + 5}V${e + 12}L${mx} ${f1(e - rh + 15)}L${x} ${e + 12}Z`, .22);
+    const lf = `M${f1(x - w * .08)} ${e + 4}L${mx} ${f1(e - rh - 6)}V${f1(e - rh + 8)}L${x} ${e + 6}Z`, rt = `M${f1(x + w * 1.08)} ${e + 4}L${mx} ${f1(e - rh - 6)}V${f1(e - rh + 8)}L${x + w} ${e + 6}Z`;
+    s += P(lf + rt, 'roof') + SH(rt, .2) + LN(`M${f1(x - w * .07)} ${f1(e + 3)}L${mx} ${f1(e - rh - 5.4)}`, 'hl', 1.4, .45) + LN(`M${x} ${f1(e + 6.4)}L${mx} ${f1(e - rh + 8.6)}L${x + w} ${f1(e + 6.4)}`, fr, 1.6, .85);
+  }
+  const l = []; let door = '';
+  for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) {
+    const wx0 = x + ww * (i * 2 + 1), wy = y - h + h * (.14 + r * .86 / rows), wh = h * .42 / rows;
+    if (h >= 40 && r === rows - 1 && !o.nodoor && i === (n > 2 ? Math.floor(n / 2) : 0)) { const dw = Math.min(ww * 1.05, 13), dx = wx0 + ww / 2 - dw / 2, dh = Math.min(h * .4, y - wy); door = P(bx(dx - 1.6, y - dh - 1.6, dw + 3.2, dh + 1.6), fr) + P(bx(dx, y - dh, dw, dh), wall === 'red' || wall === 'brick' ? 'tree' : 'red') + SH(bx(dx + dw * .2, y - dh * .42, dw * .6, dh * .3) + bx(dx + dw * .2, y - dh * .86, dw * .6, dh * .34), .25) + P(bx(dx - 3, y - 1.6, dw + 6, 2.6), 'stone'); }
+    else l.push([wx0, wy, ww, wh]);
+  }
+  if (!o.side && !o.nowin) l.push([mx - ww * .4, y - h - rh * .5, ww * .8, rh * .28]);
+  return s + SH(bx(x, y - 3, w, 3), .2) + (l.length ? wins(l, fr) : '') + door;
+}
+// Water: deeper toward you, with long soft glints
+const water = (x, y, w, h, cold) => R(x, y, w, h, 'water') + GR(bx(x, y, w, h), 'gWater', cold ? .55 : 0) + LN(`M${x} ${y + .8}h${w}`, 'hl', 1.6, .45);
+const ripples = (seed, y0, y1, n, x0, x1, cold) => {
+  const r = rng(seed), g = ['', '', '']; let s = '', dk = '';
+  const lens = (x, y, w, t) => `M${f1(x)} ${f1(y)}q${f1(w / 2)} ${f1(-t)} ${f1(w)} 0q${f1(-w / 2)} ${f1(t)} ${f1(-w)} 0Z`;
+  for (let i = 0; i < n; i++) { const y = y0 + (y1 - y0) * i / n, w = 40 + r() * 170; g[Math.floor(r() * 3)] += lens(x0 + r() * (x1 - x0 - w), y, w, 2.4 + i / n * 4.4); }
+  for (let i = 0; i < n * 1.6; i++) { const u = r(), y = y0 + (y1 - y0) * u, w = 26 + r() * 110; dk += lens(x0 + r() * (x1 - x0 - w), y, w, 1.6 + u * 3.4); }
+  if (cold) { // skate marks and wind-blown snow
+    let k = ''; for (let i = 0; i < 9; i++) { const x = x0 + r() * (x1 - x0), y = y0 + 14 + r() * (y1 - y0 - 30), w = 60 + r() * 190; k += `M${f1(x)} ${f1(y)}q${f1(w * .4)} ${f1(-12 + r() * 24)} ${f1(w)} ${f1(-6 + r() * 12)}`; }
+    s += LN(k, 'hl', 1.3, .5) + P(Array.from({ length: 7 }, () => lens(x0 + r() * (x1 - x0 - 300), y0 + 10 + r() * (y1 - y0 - 20), 160 + r() * 240, 7 + r() * 8)).join(''), 'capc', 'opacity=".5"');
+  }
+  return SH(dk, cold ? .05 : .09) + [.3, .45, .62].map((o, i) => `<path d="${g[i]}" fill="var(--glint)" opacity="${o}"/>`).join('') + s;
+};
+// Ground close by: shaded, with tufts of grass
+function ground(d, seed, tufts) {
+  const r = rng(seed || 7); let a = '', b = '';
+  (tufts || []).forEach(([x0, x1, y0, y1, n]) => { for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), h = 3.5 + r() * 4.5, t = `M${f1(x)} ${f1(y)}l${f1(-3 - r() * 2)} ${f1(-h * .8)}M${f1(x + 1)} ${f1(y)}l${f1(r() * 2 - 1)} ${f1(-h)}M${f1(x + 2)} ${f1(y)}l${f1(3 + r() * 2)} ${f1(-h * .75)}`; if (r() < .5) a += t; else b += t; } });
+  return P(d, 'near') + GR(d, 'gHill') + (a ? LN(a, 'leaf', 1.2, .5) + LN(b, 'sh', 1.2, .2) : '');
+}
+const flip = (list, y, o) => [1, .68, .36].map(k => `<g opacity="${f1(o * 10 * .5) / 10}">${list.map(([x, w, h, c]) => P(`M${x} ${y}h${w}l${f1(-2 * k)} ${f1(h * k)}h${f1(-(w - 4 * k))}Z`, c)).join('')}</g>`).join(''); // what stands at the water's edge, reflected and fading out
+const PLANK = (x, y, w, h) => { let d = ''; for (let i = x + 9; i < x + w; i += 9) d += `M${i} ${y}v${h}`; return LN(d, 'sh', 1, .3) + SH(bx(x, y + h - 2, w, 2), .3); };
 
 const SCENES = {
   // The long, even ridges of the Ridge-and-Valley, farm fields, and a covered bridge
-  bedford: () => ({
-    far: ridge(11, 262, 16, 1.1, 'far') + `<g opacity=".6">${ridge(23, 300, 14, 1.4, 'mid')}</g>`,
-    mid: ridge(37, 345, 20, 1.2, 'mid') + `<g opacity=".55">${pines(5, 0, 1920, 372, 26, 70, 'near')}</g>` + P('M0 392C300 368 700 372 1000 388S1600 372 1920 384V540H0Z', 'near', 'opacity=".55"'),
-    near: P('M0 432C240 404 520 414 820 438C1120 462 1500 424 1920 408V540H0Z', 'near')
-      + P('M900 540C930 500 1010 484 1060 470C1100 460 1110 452 1096 446H1158C1180 456 1160 474 1130 488C1080 510 1070 524 1072 540Z', 'water')
-      // covered bridge
-      + R(974, 446, 32, 40, 'stone') + R(1204, 446, 34, 46, 'stone')
-      + R(986, 384, 232, 66, 'red') + P('M968 386L996 346H1208L1236 386Z', 'roof') + R(986, 444, 232, 9, 'trim')
-      + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${1000 + i * 36} 440L${1016 + i * 36} 402L${1032 + i * 36} 440" fill="none" stroke="var(--trim)" stroke-width="3.5" opacity=".8"/>`).join('') + R(1000, 396, 204, 4, 'trim')
-      // barn and silo on the hill
-      + R(1500, 356, 22, 66, 'stone') + P('M1498 358A13 15 0 0 1 1524 358Z', 'roof') + P('M1530 424V376L1548 354L1580 340L1612 354L1630 376V424Z', 'red') + P('M1522 378L1546 350L1580 334L1614 350L1638 378L1630 380L1610 356L1580 343L1550 356L1530 380Z', 'roof') + win(1570, 360, 20, 18) + R(1562, 390, 36, 34, 'trim', 'opacity=".85"')
-      + house(1700, 412, 74, 42, 'trim', { rows: 2, chim: 1 })
-      // fence, trees
-      + `<g stroke="var(--trim)" stroke-width="3" opacity=".7"><path d="M0 462L420 446M0 476L420 460" fill="none"/>${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 42}" x2="${i * 42}" y1="${454 - i * 1.6}" y2="${486 - i * 1.6}"/>`).join('')}</g>`
-      + pines(9, 500, 800, 446, 74, 8) + pines(19, 1290, 1470, 448, 66, 5) + oak(1392, 446, 30) + oak(1830, 424, 36) + pine(880, 470, 96) + pine(846, 476, 70),
-    ex: [{ s: 'right:calc(8.3%);bottom:26.5%;width:3vh;height:3vh', c: 'puff' }, { s: 'right:calc(8.3%);bottom:26.5%;width:3vh;height:3vh;animation-delay:-4.5s', c: 'puff' }]
-  }),
+  bedford: () => {
+    const field = 'M0 392C300 368 700 372 1000 388S1600 372 1920 384V540H0Z';
+    let rowsA = '', rowsB = '', sid = '', shg = '', st = '';
+    for (let i = 0; i < 12; i++) rowsA += `M${60 + i * 30} 384C${40 + i * 34} 396 ${10 + i * 40} 406 ${-30 + i * 46} 418`;
+    for (let i = 0; i < 11; i++) rowsB += `M${1290 + i * 26} 380C${1284 + i * 29} 390 ${1276 + i * 33} 400 ${1262 + i * 38} 412`;
+    for (let i = 992; i < 1216; i += 7) sid += `M${i} 386v58`;
+    for (let k = 1; k < 7; k++) { const u = k / 7; shg += `M${f1(996 - 28 * u)} ${f1(346 + 40 * u)}H${f1(1208 + 28 * u)}`; }
+    for (let i = 0; i < 6; i++) st += `M${1502 + i * 0} ${362 + i * 10}h18`;
+    const creek = 'M900 540C930 500 1010 484 1060 470C1100 460 1110 452 1096 446H1158C1180 456 1160 474 1130 488C1080 510 1070 524 1072 540Z';
+    return {
+      far: ridge(11, 262, 16, 1.1, 'far') + `<g opacity=".6">${ridge(23, 300, 14, 1.4, 'mid', { tex: 4 })}</g>`,
+      mid: ridge(37, 345, 20, 1.2, 'mid', { tex: 7 }) + `<g opacity=".55">${pines(5, 0, 1920, 372, 26, 70, 'near')}</g>` + P(field, 'near', 'opacity=".55"') + GR(field, 'gMid') + LN(rowsA, 'sh', 5, .1) + LN(rowsB, 'hl', 5, .12),
+      near: ground('M0 432C240 404 520 414 820 438C1120 462 1500 424 1920 408V540H0Z', 13, [[0, 880, 470, 534, 70], [1230, 1900, 452, 534, 60]])
+        + P(creek, 'water') + GR(creek, 'gWater') + LN('M900 540C930 500 1010 484 1060 470C1100 460 1110 452 1096 446M1158 446C1180 456 1160 474 1130 488C1080 510 1070 524 1072 540', 'sh', 4, .2) + LN('M960 530C990 508 1040 494 1084 480M1010 536C1030 514 1070 500 1106 484M1112 470C1128 464 1138 458 1132 451', 'glint', 2, .6)
+        // covered bridge
+        + SH('M1000 452H1206L1190 470C1150 480 1080 478 1040 474Z', .28)
+        + R(974, 446, 32, 40, 'stone') + courses(974, 446, 32, 40, 1) + SH(bx(996, 446, 10, 40), .2) + R(1204, 446, 34, 46, 'stone') + courses(1204, 446, 34, 46, 1) + SH(bx(1226, 446, 12, 46), .2)
+        + R(986, 384, 232, 66, 'red') + LN(sid, 'sh', 1, .24) + GR(bx(986, 384, 232, 66), 'gWall') + SH(bx(986, 386, 232, 9), .34)
+        + SH('M1004 402h196v36h-196Z', .3)
+        + P('M968 386L996 346H1208L1236 386Z', 'roof') + GR('M968 386L996 346H1208L1236 386Z', 'gRoof') + LN(shg, 'sh', 1, .24) + LN('M996 346H1208', 'hl', 2, .45) + R(966, 384, 272, 4, 'trim', 'opacity=".85"') + R(986, 444, 232, 9, 'trim') + SH(bx(986, 450, 232, 3), .25)
+        + LN([0, 1, 2, 3, 4, 5].map(i => `M${1000 + i * 36} 440L${1016 + i * 36} 402L${1032 + i * 36} 440`).join(''), 'trim', 3.5, .9) + R(1000, 396, 204, 4, 'trim')
+        // barn and silo on the hill
+        + SH(el(1580, 425, 92, 6), .22) + R(1500, 356, 22, 66, 'stone') + LN(st, 'sh', 1.2, .25) + SH(bx(1513, 356, 9, 66), .2) + P('M1498 358A13 15 0 0 1 1524 358Z', 'roof') + SH('M1511 343A13 15 0 0 1 1524 358H1511Z', .25)
+        + P('M1530 424V376L1548 354L1580 340L1612 354L1630 376V424Z', 'red') + LN(Array.from({ length: 16 }, (_, i) => { const x = 1536 + i * 6, t = x < 1548 ? 376 - (x - 1530) * 1.2 : x < 1580 ? 354 - (x - 1548) * .44 : x < 1612 ? 340 + (x - 1580) * .44 : 354 + (x - 1612) * 1.2; return `M${x} ${f1(t + 6)}V424`; }).join(''), 'sh', 1, .2) + GR('M1530 424V376L1548 354L1580 340L1612 354L1630 376V424Z', 'gWall')
+        + P('M1522 378L1546 350L1580 334L1614 350L1638 378L1630 380L1610 356L1580 343L1550 356L1530 380Z', 'roof') + SH('M1580 334L1614 350L1638 378L1630 380L1610 356L1580 343Z', .22) + LN('M1522 378L1546 350L1580 334', 'hl', 1.5, .4) + win(1570, 360, 20, 16)
+        + R(1562, 390, 36, 34, 'trim') + R(1565, 393, 30, 31, 'red') + LN('M1580 393V424M1566 394L1579 423M1579 394L1566 423M1581 394L1594 423M1594 394L1581 423', 'trim', 2.2, .9)
+        + house(1700, 412, 74, 42, 'trim', { rows: 2, chim: 1 })
+        // fence, trees
+        + LN('M0 464L420 448M0 478L420 462', 'sh', 3, .2) + LN('M0 462L420 446M0 476L420 460', 'trim', 3, .8) + LN(Array.from({ length: 11 }, (_, i) => `M${i * 42} ${f1(454 - i * 1.6)}V${f1(486 - i * 1.6)}`).join(''), 'trim', 3.6, .9)
+        + pines(9, 500, 800, 446, 74, 8) + pines(19, 1290, 1470, 448, 66, 5) + oaks([[1392, 446, 30], [1830, 424, 36]]) + stand([[880, 470, 96], [846, 476, 70]], 'tree', rng(77)),
+      ex: [{ s: 'right:calc(8.3%);bottom:26.5%;width:3vh;height:3vh', c: 'puff' }, { s: 'right:calc(8.3%);bottom:26.5%;width:3vh;height:3vh;animation-delay:-4.5s', c: 'puff' }]
+    };
+  },
   // Stone twins and colonials under big street trees, the city far off, a trolley going by
-  havertown: () => ({
-    far: P('M0 344H300V330H360V344H1080V318H1100V292H1122V262H1134V236H1140V262H1152V292H1168V306H1192V252H1200V222H1206V252H1216V306H1240V280H1270V312H1296V268H1322V316H1350V328H1400V344H1920V540H0Z', 'far') + ridge(41, 350, 8, 2, 'far'),
-    mid: `<g opacity=".8">` + [40, 190, 330, 480, 640, 790, 950, 1110, 1270, 1430, 1590, 1750].map((x, i) => P(`M${x} 440V${372 - (i % 3) * 8}L${x + 52} ${340 - (i % 3) * 8}L${x + 104} ${372 - (i % 3) * 8}V440Z`, 'mid') + `<rect x="${x + 22}" y="${388 - (i % 3) * 8}" width="14" height="18" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.7)"/><rect x="${x + 66}" y="${388 - (i % 3) * 8}" width="14" height="18" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.7)"/>`).join('') + '</g>' + ridge(43, 408, 7, 3, 'mid') + Array.from({ length: 13 }, (_, i) => oak(110 + i * 150, 424, 30 + (i * 7) % 12, 'mid')).join(''),
-    near: P('M0 452C500 444 1300 446 1920 452V540H0Z', 'near') + R(0, 500, 1920, 40, 'stone', 'opacity=".55"') + R(0, 497, 1920, 4, 'trim', 'opacity=".5"')
-      + house(560, 470, 150, 78, 'stone', { rows: 2, chim: 1, side: 1, rh: 74 }) + house(726, 470, 96, 84, 'stone', { rows: 2, n: 2 })
-      + house(930, 472, 180, 82, 'wall', { rows: 2, side: 1, chim: 1, n: 4, rh: 70 }) + R(1002, 434, 34, 38, 'red') + P('M994 434L1019 418L1044 434Z', 'trim')
-      + house(1190, 470, 104, 88, 'brick', { rows: 2, n: 2, chim: 1 }) + house(1294, 470, 104, 88, 'brick', { rows: 2, n: 2 })
-      + house(1500, 470, 170, 80, 'stone', { rows: 2, side: 1, chim: 1, n: 4, rh: 72 }) + house(1720, 472, 110, 80, 'trim', { rows: 2, n: 2 })
-      + house(80, 474, 160, 80, 'brick', { rows: 2, side: 1, n: 3, chim: 1 }) + house(300, 472, 110, 80, 'wall', { rows: 2, n: 2 })
-      + oak(480, 486, 58) + oak(872, 486, 50) + oak(1150, 488, 54) + oak(1450, 486, 58) + oak(1868, 488, 60) + oak(20, 488, 52)
-      + [620, 1090, 1560].map(x => R(x, 430, 5, 66, 'tree') + `<circle cx="${x + 2.5}" cy="428" r="7" fill="var(--trim)"/><circle cx="${x + 2.5}" cy="428" r="22" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.2)"/><circle cx="${x + 2.5}" cy="428" r="8" fill="var(--lamp)" style="opacity:var(--lampo)"/>`).join(''),
-    ex: [{ s: 'left:0;bottom:1.6%;width:23vh;height:6.4vh;animation:trolley 46s linear infinite',
-      h: svg(R(4, 10, 222, 40, 'trim') + R(4, 32, 222, 10, 'red') + P('M14 10L20 3H210L216 10Z', 'roof') + [14, 44, 74, 104, 134, 164, 194].map(x => win(x, 14, 24, 15)).join('') + '<g fill="#1B2030"><circle cx="46" cy="54" r="8"/><circle cx="70" cy="54" r="8"/><circle cx="160" cy="54" r="8"/><circle cx="184" cy="54" r="8"/></g>', '0 0 230 64') }]
-  }),
+  havertown: () => {
+    const city = 'M0 344H300V330H360V344H1080V318H1100V292H1122V262H1134V236H1140V262H1152V292H1168V306H1192V252H1200V222H1206V252H1216V306H1240V280H1270V312H1296V268H1322V316H1350V328H1400V344H1920V540H0Z', q = rng(47);
+    let lit = '', dusk = '', walls = '', roofs = '', wn = '';
+    [[1102, 294, 48, 48], [1194, 256, 20, 50], [1242, 284, 26, 40], [1298, 272, 22, 50]].forEach(([x, y, w, h]) => { for (let a = x + 3; a < x + w - 3; a += 6) for (let b = y + 4; b < y + h; b += 7) if (q() < .62) lit += bx(a, b, 2.4, 3); });
+    [[1122, 262, 30, 80], [1206, 252, 10, 92], [1256, 280, 14, 64], [1310, 268, 12, 76]].forEach(b => { dusk += bx(...b); });
+    [40, 190, 330, 480, 640, 790, 950, 1110, 1270, 1430, 1590, 1750].forEach((x, i) => { const k = (i % 3) * 8; walls += `M${x + 6} 440V${370 - k}h92V440Z`; roofs += `M${x - 4} ${374 - k}L${x + 52} ${338 - k}L${x + 108} ${374 - k}Z`; wn += bx(x + 22, 388 - k, 14, 18) + bx(x + 66, 388 - k, 14, 18); });
+    const grass = 'M0 452C500 444 1300 446 1920 452V540H0Z';
+    return {
+      far: P(city, 'far') + SH(dusk, .14) + HI(lit, .3) + `<path d="${lit}" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.8)"/>` + ridge(41, 350, 8, 2, 'far', { tex: 5 }),
+      mid: '<g opacity=".85">' + P(walls, 'mid') + HI(walls, .1) + P(roofs, 'mid') + SH(roofs, .22) + SH(wn, .3) + `<path d="${wn}" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.7)"/></g>` + ridge(43, 408, 7, 3, 'mid', { spurs: 0 }) + oaks(Array.from({ length: 13 }, (_, i) => [110 + i * 150, 424, 30 + (i * 7) % 12]), 'mid'),
+      near: ground(grass, 21, [[0, 1920, 480, 494, 60]]) + R(0, 500, 1920, 40, 'stone', 'opacity=".55"') + GR(bx(0, 500, 1920, 40), 'gHill') + R(0, 494, 1920, 7, 'trim', 'opacity=".55"') + SH(bx(0, 500, 1920, 3), .3) + LN(Array.from({ length: 48 }, (_, i) => `M${i * 40 + 12} 494.500v6`).join(''), 'sh', 1, .28) + LN('M0 519H1920M0 531H1920', 'sh', 2, .35) + LN('M0 518H1920M0 530H1920', 'hl', 1, .3)
+        + house(560, 470, 150, 78, 'stone', { rows: 2, chim: 1, side: 1, rh: 74 }) + house(726, 470, 96, 84, 'stone', { rows: 2, n: 2 })
+        + house(930, 472, 180, 82, 'wall', { rows: 2, side: 1, chim: 1, n: 4, rh: 70, nodoor: 1 }) + R(1002, 434, 34, 38, 'trim') + R(1010, 440, 18, 32, 'red') + SH(bx(1013, 444, 12, 11) + bx(1013, 458, 12, 11), .25) + P('M994 434L1019 418L1044 434Z', 'trim') + SH('M1002 434H1036V438H1002Z', .3)
+        + house(1190, 470, 104, 88, 'brick', { rows: 2, n: 2, chim: 1 }) + house(1294, 470, 104, 88, 'brick', { rows: 2, n: 2 })
+        + house(1500, 470, 170, 80, 'stone', { rows: 2, side: 1, chim: 1, n: 4, rh: 72 }) + house(1720, 472, 110, 80, 'trim', { rows: 2, n: 2 })
+        + house(80, 474, 160, 80, 'brick', { rows: 2, side: 1, n: 3, chim: 1 }) + house(300, 472, 110, 80, 'wall', { rows: 2, n: 2 })
+        // hedges by the front steps
+        + (() => { let d = '', s = '', h = ''; [90, 206, 312, 384, 570, 676, 740, 940, 1080, 1206, 1370, 1512, 1636, 1734, 1806].forEach((x, i) => { const y = 474 + i % 2; d += ci(x, y - 6, 8) + ci(x + 11, y - 7, 9) + ci(x + 22, y - 5, 7); s += ci(x + 18, y - 3, 6) + ci(x + 6, y - 2, 5); h += ci(x + 8, y - 10, 4); }); return P(d, 'tree') + SH(s, .2) + HI(h, .16); })()
+        + oaks([[480, 486, 58], [872, 486, 50], [1150, 488, 54], [1450, 486, 58], [1868, 488, 60], [20, 488, 52]])
+        + [620, 1090, 1560].map(x => R(x, 430, 5, 66, 'tree') + HI(bx(x, 430, 1.6, 66), .3) + R(x - 3, 490, 11, 6, 'tree') + `<circle cx="${x + 2.5}" cy="428" r="7" fill="var(--trim)"/><circle cx="${x + 2.5}" cy="428" r="22" fill="var(--lamp)" style="opacity:calc(var(--lampo)*.2)"/><circle cx="${x + 2.5}" cy="428" r="8" fill="var(--lamp)" style="opacity:var(--lampo)"/>` + P(`M${x - 5} 422h15l-4 -5h-7Z`, 'tree')).join(''),
+      ex: [{ s: 'left:0;bottom:1.6%;width:23vh;height:6.4vh;animation:trolley 46s linear infinite',
+        h: svg(R(4, 10, 222, 40, 'trim') + R(4, 32, 222, 10, 'red') + GR(bx(4, 10, 222, 40), 'gRoof') + P('M14 10L20 3H210L216 10Z', 'roof') + LN('M20 3.500H210', 'hl', 1.4, .5) + wins([14, 44, 74, 104, 134, 164, 194].map(x => [x, 14, 24, 15]), 'roof') + SH(bx(8, 48, 214, 5), .5) + '<g fill="#1B2030"><circle cx="46" cy="54" r="8"/><circle cx="70" cy="54" r="8"/><circle cx="160" cy="54" r="8"/><circle cx="184" cy="54" r="8"/></g>' + `<path d="${[46, 70, 160, 184].map(x => ci(x, 54, 3)).join('')}" fill="#8793A8"/>`, '0 0 230 64') }]
+    };
+  },
   // The High Peaks, dark spruce, and a still lake with a canoe
   lakeplacid: cold => {
-    const peaks = [[-60, 330], [120, 238], [210, 276], [330, 190], [440, 262], [560, 214], [700, 282], [850, 168], [960, 232], [1060, 176], [1200, 268], [1330, 206], [1440, 262], [1590, 182], [1720, 258], [1830, 212], [1990, 320]];
-    const top = peaks.map(p => p.join(' ')).join('L');
-    const caps = peaks.filter((p, i) => i % 1 === 0 && p[1] < 236).map(([x, y]) => P(`M${x} ${y}L${x + 48} ${y + 38}L${x + 30} ${y + 36}L${x + 18} ${y + 52}L${x + 2} ${y + 36}L${x - 16} ${y + 50}L${x - 28} ${y + 34}L${x - 46} ${y + 38}Z`, 'capc')).join('');
-    const shade = peaks.filter(p => p[1] < 236).map(([x, y]) => P(`M${x} ${y}L${x + 110} ${y + 96}L${x + 40} ${y + 150}L${x + 14} ${y + 70}Z`, 'mid', 'opacity=".28"')).join('');
+    const peaks = [[-60, 330], [120, 238], [210, 276], [330, 190], [440, 262], [560, 214], [700, 282], [850, 168], [960, 232], [1060, 176], [1200, 268], [1330, 206], [1440, 262], [1590, 182], [1720, 258], [1830, 212], [1990, 320]], q = rng(59);
+    // Rough edges between the points, so the skyline looks like rock
+    let top = `M${peaks[0].join(' ')}`; const line = [peaks[0]];
+    for (let i = 1; i < peaks.length; i++) { const [ax, ay] = peaks[i - 1], [cx, cy] = peaks[i]; for (let k = 1; k < 6; k++) { const u = k / 6; line.push([ax + (cx - ax) * u + (q() - .5) * 8, ay + (cy - ay) * u + (q() - .5) * 11]); } line.push([cx, cy]); }
+    top = 'M' + line.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L');
+    let dark = '', rib = '', ribD = '', cap = '', capS = '', streak = '';
+    peaks.forEach(([x, y], i) => {
+      if (i % 2 === 0) return; const b = peaks[i + 1], a = peaks[i - 1], sp = [[4, 26], [-9, 54], [11, 84], [-3, 116], [14, 150], [4, 200]].map(([dx, dy]) => [x + dx + (q() - .5) * 8, y + dy]);
+      const ln = line.slice(i * 6, i * 6 + 7);                                       // the skyline from this summit down to the next gap
+      dark += `M${x} ${y}L${ln.map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}L${f1(x + (b[0] - x) * .62)} ${y + 205}L${sp.reverse().map(p => f1(p[0]) + ' ' + f1(p[1])).join('L')}Z`;
+      for (let k = 0; k < 3; k++) { const u = .22 + k * .25, X = x + (b[0] - x) * u, Y = y + (b[1] - y) * u, L = 46 + q() * 40; rib += `M${f1(X)} ${f1(Y)}l${f1(-9 - q() * 9)} ${f1(L * .5)}l${f1(9 + q() * 6)} ${f1(L * .55)}l${f1(8)} ${f1(-L * .5)}Z`; const V = x + (a[0] - x) * u, W = y + (a[1] - y) * u; ribD += `M${f1(V)} ${f1(W)}l${f1(9 + q() * 9)} ${f1(L * .55)}l${f1(-8 - q() * 6)} ${f1(L * .6)}l${f1(-9)} ${f1(-L * .55)}Z`; }
+      if (y < 240) {
+        cap += `M${x} ${y}L${x + 48} ${y + 38}L${x + 38} ${y + 35}L${x + 30} ${y + 45}L${x + 21} ${y + 36}L${x + 14} ${y + 55}L${x + 3} ${y + 37}L${x - 7} ${y + 47}L${x - 16} ${y + 38}L${x - 23} ${y + 52}L${x - 31} ${y + 34}L${x - 46} ${y + 38}Z`;
+        capS += `M${x} ${y}L${x + 48} ${y + 38}L${x + 38} ${y + 35}L${x + 30} ${y + 45}L${x + 21} ${y + 36}L${x + 14} ${y + 55}L${x + 3} ${y + 37}L${x + 8} ${y + 22}Z`;
+        streak += `M${x - 34} ${y + 50}l-10 26l5 -2l9 -20ZM${x + 27} ${y + 56}l6 30l5 -4l-6 -24ZM${x - 4} ${y + 60}l-8 30l5 -1l7 -25ZM${x + 52} ${y + 54}l16 22l4 -4l-13 -18Z`;
+      }
+    });
+    const mt = `${top}V540H-60Z`, lp = [[70, 512, 150], [150, 516, 116], [230, 522, 84], [1850, 512, 160], [1766, 518, 118], [1692, 526, 80]];
     return {
-      far: `<path d="M${top}V540H-60Z" fill="var(--far)"/>` + shade + caps,
-      mid: ridge(53, 344, 26, 1.6, 'mid') + `<g opacity=".7">${pines(55, 0, 1920, 372, 34, 80, 'mid')}</g>` + P('M0 372H1920V540H0Z', 'mid'),
-      near: pines(61, 0, 640, 404, 62, 26) + pines(63, 1240, 1920, 404, 66, 28) + pines(64, 640, 1240, 400, 34, 28) + R(0, 398, 1920, 142, 'water')
-        + `<g opacity=".3" transform="translate(0 800) scale(1 -1)">${pines(61, 0, 640, 404, 50, 26)}${pines(63, 1240, 1920, 404, 52, 28)}</g>`
-        + ripples(65, 410, 525, 26, 0, 1920)
+      far: P(mt, 'far') + SH(dark, .2) + HI(rib, .14) + SH(ribD, .12) + P(cap, 'capc') + SH(capS, .16) + P(streak, 'capc', 'opacity=".6"') + GR('M0 250H1920V400H0Z', 'gMist'),
+      mid: ridge(53, 344, 26, 1.6, 'mid', { tex: 11 }) + `<g opacity=".8">${pines(55, 0, 1920, 372, 34, 80, 'mid')}</g>` + P('M0 372H1920V540H0Z', 'mid') + SH(bx(0, 372, 1920, 30), .12),
+      near: pines(64, 640, 1240, 400, 34, 28) + pines(61, 0, 640, 404, 62, 26) + pines(63, 1240, 1920, 404, 66, 28) + water(0, 398, 1920, 142, cold)
+        + `<g opacity="${cold ? .16 : .3}" transform="translate(0 800) scale(1 -1)">${pines(61, 0, 640, 404, 50, 26)}${pines(63, 1240, 1920, 404, 52, 28)}</g>`
+        + ripples(65, 410, 525, 26, 0, 1920, cold)
         // boathouse with a dock
-        + house(1392, 420, 118, 40, 'brick', { n: 3, chim: 1, rh: 46 }) + R(1350, 418, 210, 7, 'tree') + [1360, 1410, 1500, 1550].map(x => R(x, 424, 5, 16, 'tree')).join('')
+        + flip([[1396, 110, 34, 'brick']], 432, .25) + house(1392, 420, 118, 40, 'brick', { n: 3, chim: 1, rh: 46 }) + R(1350, 418, 210, 7, 'bark') + PLANK(1350, 418, 210, 7) + [1360, 1410, 1500, 1550].map(x => R(x, 424, 5, 16, 'bark')).join('')
         // near shore
-        + P('M0 500C180 476 330 486 470 540H0Z', 'near') + P('M1540 540C1640 492 1800 478 1920 480V540Z', 'near') + pine(70, 512, 150) + pine(150, 516, 116) + pine(230, 522, 84) + pine(1850, 512, 160) + pine(1766, 518, 118) + pine(1692, 526, 80),
-      ex: cold ? [{ s: 'left:34%;bottom:8%;width:13vh;height:7.2vh;animation:ferry 74s ease-in-out infinite', h: svg('<g stroke="#1B2A3C" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 24L20 38L10 50M21 38L32 50M24 26L36 32M24 26L12 30"/><path d="M74 28L72 40L66 50M72 40L82 48M74 30L64 34M74 30L86 30"/></g><path d="M5 51H15M28 51H37M62 51H71M78 49H87" stroke="#8FA3BC" stroke-width="2.5"/><circle cx="25" cy="15" r="5.5" fill="#1B2A3C"/><circle cx="75" cy="20" r="5" fill="#1B2A3C"/><path d="M19 12Q25 5 31 12Z" fill="#C9352B"/><path d="M69.500 17Q75 10 80.500 17Z" fill="#2C7A8C"/><path d="M22 24L30 25L27 37L18 36Z" fill="#C9352B"/><path d="M71 28L78 28L76 40L69 39Z" fill="#2C7A8C"/>', '0 0 100 56') }] : [{ s: 'left:36%;bottom:9%;width:13vh;height:5vh;animation:ferry 170s ease-in-out infinite', h: svg(P('M4 26C20 44 110 44 126 26C120 32 108 34 65 34S10 32 4 26Z', 'red') + '<g fill="#1B2A3C"><circle cx="46" cy="10" r="5"/><path d="M39 32C39 18 53 18 53 32Z"/><circle cx="88" cy="11" r="5"/><path d="M81 32C81 19 95 19 95 32Z"/></g><path d="M58 14L36 40" stroke="var(--trim)" stroke-width="2.5"/>', '0 0 130 48') }]
+        + ground('M0 500C180 476 330 486 470 540H0Z', 31, [[10, 380, 508, 536, 34]]) + ground('M1540 540C1640 492 1800 478 1920 480V540Z', 33, [[1640, 1910, 512, 536, 26]])
+        + P(el(420, 534, 20, 9) + el(396, 538, 13, 6) + el(1590, 536, 22, 9) + el(1618, 530, 12, 6), 'stone') + SH(el(428, 537, 14, 6) + el(1598, 539, 15, 6), .25) + stand(lp, 'tree', rng(91)),
+      ex: cold ? [{ s: 'left:34%;bottom:8%;width:13vh;height:7.2vh;animation:ferry 74s ease-in-out infinite', h: svg('<path d="M12 51.500H32M66 50.500H86" stroke="var(--sh)" stroke-width="4" stroke-linecap="round" opacity=".18"/><g stroke="#1B2A3C" stroke-width="4" stroke-linecap="round" fill="none"><path d="M24 24L20 38L10 50M21 38L32 50M24 26L36 32M24 26L12 30"/><path d="M74 28L72 40L66 50M72 40L82 48M74 30L64 34M74 30L86 30"/></g><path d="M5 51H15M28 51H37M62 51H71M78 49H87" stroke="#8FA3BC" stroke-width="2.5"/><circle cx="25" cy="15" r="5.5" fill="#E7B794"/><circle cx="75" cy="20" r="5" fill="#E7B794"/><path d="M19 13Q25 4 31 13Z" fill="#C9352B"/><circle cx="25" cy="7.500" r="1.800" fill="#fff"/><path d="M69.500 18Q75 9 80.500 18Z" fill="#2C7A8C"/><circle cx="75" cy="12.500" r="1.700" fill="#fff"/><path d="M22 23L30 24L27 37L18 36Z" fill="#C9352B"/><path d="M71 27L78 27L76 40L69 39Z" fill="#2C7A8C"/><path d="M21 22L31 23L30 26L20 25ZM30 24L36 28L34 30Z" fill="#FFD479"/><path d="M70 26L79 26L78 29L69 29ZM70 27L64 30L66 32Z" fill="#fff"/>', '0 0 100 56') }] : [{ s: 'left:36%;bottom:9%;width:13vh;height:5vh;animation:ferry 170s ease-in-out infinite', h: svg(SH(el(65, 42, 58, 4), .22) + P('M4 26C20 44 110 44 126 26C120 32 108 34 65 34S10 32 4 26Z', 'red') + LN('M5 27C22 36 108 36 125 27', 'hl', 1.6, .5) + '<g fill="#1B2A3C"><path d="M39 32C39 18 53 18 53 32Z"/><path d="M81 32C81 19 95 19 95 32Z"/></g><circle cx="46" cy="11" r="5" fill="#E7B794"/><circle cx="88" cy="12" r="5" fill="#E7B794"/><path d="M39 10Q46 1 53 10Z" fill="#E0B45A"/><path d="M81.500 11Q88 3 94.500 11Z" fill="#2C7A8C"/><path d="M58 14L36 40" stroke="var(--trim)" stroke-width="2.5"/>', '0 0 130 48') }]
     };
   },
   // Chautauqua Lake: low hills, cottages at the point, and the little cable ferry
-  bemuspoint: cold => ({
-    far: ridge(71, 330, 12, .9, 'far'),
-    mid: ridge(73, 362, 10, 1.3, 'mid') + `<g opacity=".8">${pines(74, 0, 1920, 384, 16, 110, 'mid')}</g>` + P('M0 382H1920V540H0Z', 'mid') + `<g opacity=".9">` + [180, 420, 610, 1000, 1180].map((x, i) => P(`M${x} 384V372L${x + 11} 364L${x + 22} 372V384Z`, i % 2 ? 'trim' : 'wall')).join('') + '</g>',
-    near: R(0, 384, 1920, 156, 'water') + ripples(75, 392, 530, 34, 0, 1920)
-      // the point
-      + P('M1180 540C1230 470 1330 430 1480 420C1640 410 1800 414 1920 408V540Z', 'near')
-      + house(1500, 440, 96, 46, 'trim', { rows: 1, n: 3, chim: 1 }) + house(1616, 436, 120, 60, 'wall', { rows: 2, side: 1, n: 4, rh: 50 }) + R(1600, 432, 152, 5, 'trim') + [1604, 1640, 1676, 1712, 1746].map(x => R(x, 434, 4, 20, 'trim')).join('') + house(1790, 430, 88, 48, 'red', { n: 2 })
-      + oak(1470, 446, 32) + oak(1768, 444, 38) + oak(1900, 436, 40) + pine(1580, 452, 70)
-      // dock with a flag
-      + R(1030, 478, 250, 8, 'trim') + [1040, 1090, 1140, 1190, 1240].map(x => R(x, 484, 6, 26, 'stone')).join('') + R(1038, 408, 4, 72, 'trim') + P('M1042 410L1082 417L1042 430Z', 'red')
-      // moored sailboat, or the ice fishermen
-      + (cold ? house(760, 470, 58, 40, 'red', { n: 1, rh: 20, nowin: 1 }) + '<g fill="#1B2A3C"><circle cx="866" cy="442" r="6"/><path d="M857 470C856 452 860 448 867 448C875 448 877 456 877 470Z"/></g><path d="M872 456L898 446L902 470" fill="none" stroke="var(--trim)" stroke-width="2.5"/>' + house(620, 440, 38, 26, 'wall', { n: 1, rh: 13, nowin: 1 }) : P('M838 474H932L916 492H852Z', 'trim') + R(880, 380, 4, 96, 'trim') + P('M888 386L926 466H888Z', 'trim', 'opacity=".9"') + P('M876 396L850 466H876Z', 'trim', 'opacity=".75"'))
-      + P('M0 540V506C120 498 260 510 380 540Z', 'near') + pine(60, 530, 110) + pine(130, 534, 80),
-    ex: cold ? [] : [{ s: 'left:20%;bottom:16%;width:22vh;height:9vh;animation:ferry 120s ease-in-out infinite', h: svg(P('M2 58H218L204 74H16Z', 'red') + R(8, 50, 204, 9, 'trim') + R(86, 20, 48, 31, 'trim') + R(80, 14, 60, 7, 'roof') + win(92, 26, 14, 12) + win(114, 26, 14, 12) + [20, 44, 176, 200].map(x => R(x, 34, 3, 18, 'trim')).join('') + R(16, 34, 60, 3, 'trim') + R(144, 34, 62, 3, 'trim') + R(26, 42, 34, 10, 'brick') + '<circle cx="34" cy="52" r="4" fill="#1B2030"/><circle cx="53" cy="52" r="4" fill="#1B2030"/>', '0 0 220 90') }]
-  }),
+  bemuspoint: cold => {
+    const pt = 'M1180 540C1230 470 1330 430 1480 420C1640 410 1800 414 1920 408V540Z', shoreH = [180, 420, 610, 1000, 1180];
+    return {
+      far: ridge(71, 330, 12, .9, 'far', { tex: 4 }),
+      mid: ridge(73, 362, 10, 1.3, 'mid', { tex: 7 }) + `<g opacity=".8">${pines(74, 0, 1920, 384, 16, 110, 'mid')}</g>` + P('M0 382H1920V540H0Z', 'mid') + '<g opacity=".95">' + shoreH.map((x, i) => P(`M${x} 384V372L${x + 11} 364L${x + 22} 372V384Z`, i % 2 ? 'trim' : 'wall') + P(`M${x - 2} 373L${x + 11} 363L${x + 24} 373L${x + 22} 374.500L${x + 11} 366L${x} 374.500Z`, 'roof')).join('') + SH(shoreH.map(x => bx(x + 8, 375, 5, 6)).join(''), .5) + '</g>',
+      near: water(0, 384, 1920, 156, cold) + SH(bx(0, 384, 1920, 5), .16) + ripples(75, 392, 530, 34, 0, 1920, cold)
+        // the point
+        + LN('M1178 540C1228 468 1330 428 1480 418', 'hl', 3, .5) + ground(pt, 23, [[1330, 1900, 462, 534, 74], [1250, 1340, 505, 534, 12]]) + LN('M1560 442C1540 470 1500 500 1470 540M1580 442C1566 474 1540 504 1520 540', 'hl', 3, .16)
+        + house(1500, 440, 96, 46, 'trim', { rows: 1, n: 3, chim: 1 }) + house(1616, 436, 120, 60, 'wall', { rows: 2, side: 1, n: 4, rh: 50 }) + R(1600, 432, 152, 5, 'trim') + SH(bx(1600, 435, 152, 3), .25) + R(1604, 441, 146, 2, 'trim', 'opacity=".9"') + [1604, 1640, 1676, 1712, 1746].map(x => R(x, 434, 4, 20, 'trim')).join('') + LN(Array.from({ length: 23 }, (_, i) => `M${1610 + i * 6} 443v9`).join(''), 'trim', 1.2, .8) + house(1790, 430, 88, 48, 'red', { n: 2 })
+        + oaks([[1470, 446, 32], [1768, 444, 38], [1900, 436, 40]]) + pine(1580, 452, 70)
+        // dock with a flag
+        + SH('M1034 514h240l-8 5h-226Z', .14) + [1040, 1090, 1140, 1190, 1240].map(x => R(x, 484, 6, 26, 'stone') + SH(bx(x + 3.5, 484, 2.5, 26), .25)).join('') + R(1030, 478, 250, 8, 'trim') + PLANK(1030, 478, 250, 8) + R(1038, 408, 4, 72, 'trim') + `<circle cx="1040" cy="406" r="3.4" fill="var(--lamp)"/>` + P('M1042 410C1054 405 1066 419 1082 413V431C1066 437 1054 423 1042 429Z', 'red') + SH('M1054 409C1060 411 1064 415 1068 416V434C1062 433 1058 428 1054 427Z', .16)
+        // moored sailboat, or the ice fishermen
+        + (cold ? house(760, 470, 58, 40, 'red', { n: 1, rh: 20, nowin: 1, nodoor: 1 }) + SH(el(872, 471, 20, 3), .2) + '<circle cx="866" cy="442" r="6" fill="#E7B794"/><path d="M859 441Q866 431 873 441Z" fill="#C9352B"/><path d="M857 470C856 452 860 448 867 448C875 448 877 456 877 470Z" fill="#2B4A66"/>' + '<path d="M872 456L898 446L902 470" fill="none" stroke="var(--trim)" stroke-width="2.5"/>' + SH(el(902, 471, 8, 2.4), .5) + house(620, 440, 38, 26, 'wall', { n: 1, rh: 13, nowin: 1 })
+          : flip([[850, 70, 22, 'trim']], 494, .25) + P('M838 474H932L916 492H852Z', 'trim') + SH('M845 482H925L916 492H852Z', .2) + P('M840 477H930L928.500 480H842Z', 'red') + R(880, 380, 4, 96, 'trim') + P('M888 386C900 410 914 440 926 466H888Z', 'trim') + SH('M888 386C900 410 914 440 926 466H912C906 440 898 412 888 386Z', .12) + P('M876 396C868 420 858 446 850 466H876Z', 'trim', 'opacity=".85"'))
+        + ground('M0 540V506C120 498 260 510 380 540Z', 35, [[10, 300, 518, 538, 26]]) + stand([[60, 530, 110], [130, 534, 80]], 'tree', rng(93)),
+      ex: cold ? [] : [{ s: 'left:20%;bottom:16%;width:22vh;height:9vh;animation:ferry 120s ease-in-out infinite', h: svg(SH(el(110, 76, 100, 5), .22) + P('M2 58H218L204 74H16Z', 'red') + SH('M9 66H211L204 74H16Z', .22) + LN('M4 60H216', 'hl', 1.6, .4) + R(8, 50, 204, 9, 'trim') + R(86, 20, 48, 31, 'trim') + GR(bx(86, 20, 48, 31), 'gWall') + R(80, 14, 60, 7, 'roof') + wins([[92, 26, 14, 12], [114, 26, 14, 12]], 'roof') + [20, 44, 176, 200].map(x => R(x, 34, 3, 18, 'trim')).join('') + R(16, 34, 60, 3, 'trim') + R(144, 34, 62, 3, 'trim') + P('M26 52V45L34 44L39 39H50L56 45L60 46V52Z', 'brick') + '<path d="M41 41H49L53 45H38Z" fill="#24364C"/><circle cx="34" cy="52" r="4" fill="#1B2030"/><circle cx="53" cy="52" r="4" fill="#1B2030"/>', '0 0 220 90') }]
+    };
+  },
   // The harbor where the rivers meet: steeples and brick mills climbing the hill
-  norwich: () => ({
-    far: ridge(81, 316, 18, 1.2, 'far'),
-    mid: ridge(83, 356, 22, 1, 'mid') + `<g opacity=".75">` + [[260, 372], [340, 364], [430, 372], [520, 366], [620, 374], [1480, 370], [1570, 360], [1660, 368], [1750, 362]].map(([x, y], i) => P(`M${x} ${y + 30}V${y}L${x + 26} ${y - 18}L${x + 52} ${y}V${y + 30}Z`, i % 2 ? 'wall' : 'trim') + win(x + 18, y + 6, 12, 12)).join('') + '</g>' + pines(84, 0, 1920, 398, 22, 60, 'mid') + P('M0 396H1920V540H0Z', 'mid'),
-    near: P('M700 452C820 372 960 336 1120 334C1300 332 1420 380 1520 452Z', 'near')
-      // the hill, stacked with houses
-      + house(850, 420, 66, 40, 'wall', { n: 2 }) + house(930, 396, 70, 42, 'trim', { n: 2 }) + house(1210, 388, 74, 42, 'wall', { n: 2, chim: 1 }) + house(1300, 410, 72, 42, 'brick', { n: 2 }) + oak(1010, 386, 24) + oak(1196, 392, 22) + oak(1400, 430, 26)
-      // steeple church
-      + R(1050, 326, 120, 58, 'trim') + P('M1040 328L1110 286L1180 328Z', 'roof') + R(1092, 246, 36, 84, 'trim') + R(1096, 226, 28, 22, 'trim') + P('M1094 228L1110 142L1126 228Z', 'roof') + win(1104, 262, 12, 22) + [1062, 1084, 1126, 1148].map(x => win(x, 342, 10, 26)).join('')
-      // brick mill with its stack
-      + R(1420, 330, 22, 110, 'brick') + R(1416, 326, 30, 8, 'stone') + R(1452, 372, 300, 82, 'brick') + R(1446, 364, 312, 10, 'stone') + R(1560, 330, 50, 44, 'brick') + P('M1554 332L1585 308L1616 332Z', 'roof')
-      + [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => win(1466 + i * 32, 384, 16, 24) + win(1466 + i * 32, 420, 16, 24)).join('')
-      + house(720, 448, 80, 44, 'brick', { n: 3 }) + house(810, 450, 84, 48, 'trim', { n: 3 }) + house(960, 448, 100, 46, 'brick', { n: 4, side: 1, rh: 30 }) + house(1090, 448, 90, 46, 'wall', { n: 3 }) + house(1200, 450, 110, 50, 'brick', { n: 4, side: 1, rh: 32 }) + house(1330, 450, 76, 46, 'trim', { n: 3 })
-      + R(0, 450, 1920, 90, 'water') + R(600, 448, 1240, 8, 'stone') + ripples(85, 462, 532, 22, 0, 1920)
-      + P('M0 450C120 430 380 432 600 452V460H0Z', 'near') + pines(86, 0, 520, 452, 52, 18)
-      // moored boats
-      + [[900, 486, 1], [1010, 494, .9], [1260, 488, 1.05]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">` + P('M0 0H78L66 15H10Z', 'trim') + R(34, -62, 3, 62, 'trim') + P('M40 -58L62 -8H40Z', 'trim', 'opacity=".85"') + '</g>').join('')
-      + `<g transform="translate(1520 480)">` + P('M0 8H120L104 28H14Z', 'red') + R(34, -10, 46, 20, 'trim') + win(40, -5, 12, 10) + win(60, -5, 12, 10) + '</g>',
-    ex: [{ s: 'left:74.3%;bottom:40%;width:3.4vh;height:3.4vh', c: 'puff' }, { s: 'left:74.3%;bottom:40%;width:3.4vh;height:3.4vh;animation-delay:-4.5s', c: 'puff' }]
-  }),
+  norwich: () => {
+    const hill = 'M700 452C820 372 960 336 1120 334C1300 332 1420 380 1520 452Z';
+    return {
+      far: ridge(81, 316, 18, 1.2, 'far', { tex: 4 }),
+      mid: ridge(83, 356, 22, 1, 'mid', { tex: 8 }) + `<g opacity=".8">` + [[260, 372], [340, 364], [430, 372], [520, 366], [620, 374], [1480, 370], [1570, 360], [1660, 368], [1750, 362]].map(([x, y], i) => P(`M${x} ${y + 30}V${y}L${x + 26} ${y - 18}L${x + 52} ${y}V${y + 30}Z`, i % 2 ? 'wall' : 'trim') + P(`M${x - 4} ${y + 2}L${x + 26} ${y - 21}L${x + 56} ${y + 2}L${x + 52} ${y + 4}L${x + 26} ${y - 15}L${x} ${y + 4}Z`, 'roof') + SH(`M${x + 26} ${y - 15}L${x + 52} ${y + 4}V${y + 30}H${x + 26}Z`, .12) + win(x + 9, y + 9, 10, 11) + win(x + 32, y + 9, 10, 11)).join('') + '</g>' + pines(84, 0, 1920, 398, 22, 60, 'mid') + P('M0 396H1920V540H0Z', 'mid') + GR('M0 396H1920V460H0Z', 'gMid'),
+      near: ground(hill, 25, [[760, 1460, 424, 446, 30]])
+        // the hill, stacked with houses
+        + house(850, 420, 66, 40, 'wall', { n: 2 }) + house(930, 396, 70, 42, 'trim', { n: 2 }) + house(1210, 388, 74, 42, 'wall', { n: 2, chim: 1 }) + house(1300, 410, 72, 42, 'brick', { n: 2 }) + oaks([[1010, 386, 24], [1196, 392, 22], [1400, 430, 26]])
+        // steeple church
+        + SH(el(1118, 385, 70, 5), .22) + R(1050, 326, 120, 58, 'trim') + face(1050, 326, 120, 58, 'trim') + SH(bx(1050, 328, 120, 6), .22) + P('M1040 328L1110 286L1180 328Z', 'roof') + SH('M1110 286L1180 328H1110Z', .2) + LN('M1040 328L1110 286', 'hl', 1.6, .4)
+        + R(1092, 246, 36, 84, 'trim') + GR(bx(1092, 246, 36, 84), 'gWall') + LN('M1090 247h40M1092 288h36', 'sh', 1.6, .25) + R(1096, 226, 28, 22, 'trim') + SH(bx(1101, 230, 7, 15) + bx(1112, 230, 7, 15), .5) + LN('M1101 234h7M1101 238h7M1101 242h7M1112 234h7M1112 238h7M1112 242h7', 'trim', 1, .7)
+        + P('M1094 228L1110 142L1126 228Z', 'roof') + SH('M1110 142L1126 228H1110Z', .24) + HI('M1110 142L1099 228H1094Z', .2) + LN('M1110 142V130M1105 135H1115', 'lamp', 2, .9)
+        + `<circle cx="1110" cy="278" r="7.5" fill="var(--trim)"/><circle cx="1110" cy="278" r="7.5" fill="none" stroke="var(--roof)" stroke-width="1.6"/><path d="M1110 273.500V278L1113 280" stroke="var(--roof)" stroke-width="1.5" fill="none"/>` + wins([[1105, 252, 10, 14]], 'stone') + wins([1062, 1084, 1126, 1148].map(x => [x, 342, 10, 26]), 'stone') + R(1102, 356, 16, 28, 'red') + SH(bx(1109.500, 356, 1.2, 28), .4)
+        // brick mill with its stack
+        + R(1420, 330, 22, 110, 'brick') + courses(1420, 330, 22, 110) + SH(bx(1433, 330, 9, 110), .24) + R(1416, 326, 30, 8, 'stone') + R(1418, 344, 26, 3, 'stone', 'opacity=".7"') + SH(el(1606, 454, 160, 5), .22) + R(1452, 372, 300, 82, 'brick') + courses(1452, 372, 300, 82) + GR(bx(1452, 372, 300, 82), 'gWall') + SH(bx(1452, 374, 300, 6), .28) + R(1446, 364, 312, 10, 'stone') + LN('M1446 365h312', 'hl', 1.6, .5)
+        + R(1560, 330, 50, 44, 'brick') + courses(1560, 330, 50, 34) + SH(bx(1590, 332, 20, 32), .18) + P('M1554 332L1585 308L1616 332Z', 'roof') + SH('M1585 308L1616 332H1585Z', .22) + win(1577, 342, 16, 14)
+        + wins([0, 1, 2, 3, 4, 5, 6, 7, 8].reduce((l, i) => l.concat([[1466 + i * 32, 384, 16, 24], [1466 + i * 32, 420, 16, 24]]), []), 'stone')
+        + house(720, 448, 80, 44, 'brick', { n: 3 }) + house(810, 450, 84, 48, 'trim', { n: 3 }) + house(960, 448, 100, 46, 'brick', { n: 4, side: 1, rh: 30 }) + house(1090, 448, 90, 46, 'wall', { n: 3 }) + house(1200, 450, 110, 50, 'brick', { n: 4, side: 1, rh: 32 }) + house(1330, 450, 76, 46, 'trim', { n: 3 })
+        + water(0, 450, 1920, 90) + flip([[722, 76, 30, 'brick'], [812, 80, 34, 'trim'], [962, 96, 30, 'brick'], [1092, 86, 34, 'wall'], [1202, 106, 32, 'brick'], [1332, 72, 32, 'trim'], [1420, 22, 60, 'brick'], [1454, 296, 44, 'brick']], 458, .28) + R(600, 448, 1240, 8, 'stone') + courses(600, 448, 1240, 8, 1) + SH(bx(600, 454, 1240, 4), .3) + ripples(85, 462, 532, 22, 0, 1920)
+        + ground('M0 450C120 430 380 432 600 452V460H0Z', 27, [[20, 540, 444, 456, 24]]) + pines(86, 0, 520, 452, 52, 18)
+        // moored boats
+        + [[900, 486, 1], [1010, 494, .9], [1260, 488, 1.05]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">` + flip([[14, 50, 24, 'trim']], 16, .3) + P('M0 0H78L66 15H10Z', 'trim') + SH('M5 7H72L66 15H10Z', .2) + P('M1.500 2.500H76.500L75 5H3.500Z', 'red') + R(34, -62, 3, 62, 'trim') + P('M40 -58C48 -42 57 -24 62 -8H40Z', 'trim') + SH('M40 -58C48 -42 57 -24 62 -8H53C50 -24 46 -42 40 -58Z', .13) + P('M31 -50C26 -34 18 -20 12 -8H31Z', 'trim', 'opacity=".8"') + '</g>').join('')
+        + `<g transform="translate(1520 480)">` + SH(el(60, 30, 54, 4), .22) + P('M0 8H120L104 28H14Z', 'red') + SH('M8 18H112L104 28H14Z', .22) + LN('M2 9.500H118', 'trim', 2, .9) + R(34, -10, 46, 20, 'trim') + GR(bx(34, -10, 46, 20), 'gWall') + R(31, -13, 52, 4, 'roof') + wins([[40, -5, 12, 9], [60, -5, 12, 9]], 'roof') + LN('M74 -13V-32M74 -30L98 8', 'trim', 1.6, .9) + '</g>',
+      ex: [{ s: 'left:74.3%;bottom:40%;width:3.4vh;height:3.4vh', c: 'puff' }, { s: 'left:74.3%;bottom:40%;width:3.4vh;height:3.4vh;animation-delay:-4.5s', c: 'puff' }]
+    };
+  },
   // Anywhere else added on the Places tab: rolling hills and trees
-  hills: () => ({ far: ridge(91, 300, 20, 1.3, 'far'), mid: ridge(93, 360, 22, 1.5, 'mid') + `<g opacity=".7">${pines(94, 0, 1920, 390, 24, 70, 'near')}</g>`, near: P('M0 440C400 400 900 430 1200 448S1700 420 1920 412V540H0Z', 'near') + house(1420, 440, 90, 46, 'trim', { chim: 1 }) + oak(1350, 452, 42) + oak(1600, 442, 48) + pines(95, 600, 1000, 456, 70, 9), ex: [] })
+  hills: () => ({ far: ridge(91, 300, 20, 1.3, 'far'), mid: ridge(93, 360, 22, 1.5, 'mid', { tex: 7 }) + `<g opacity=".7">${pines(94, 0, 1920, 390, 24, 70, 'near')}</g>`, near: ground('M0 440C400 400 900 430 1200 448S1700 420 1920 412V540H0Z', 29, [[0, 1900, 470, 534, 110]]) + house(1420, 440, 90, 46, 'trim', { chim: 1 }) + oaks([[1350, 452, 42], [1600, 442, 48]]) + pines(95, 600, 1000, 456, 70, 9), ex: [] })
 };
 const sceneCache = {};
 const sceneFor = (key, cold) => sceneCache[key + !!cold] || (sceneCache[key + !!cold] = (SCENES[key] || SCENES.hills)(!!cold));
@@ -694,7 +857,7 @@ function sceneHtml(key, cold) {
 // One still picture of a place (postcards in the present, sample photos)
 function posterSvg(key, crop) {
   const s = sceneFor(key);
-  return '<svg viewBox="' + (crop || '660 60 880 480') + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="0" y="0" width="1920" height="540" fill="var(--pc,#8CC4E4)"/>' + s.far + s.mid + s.near + '</svg>';
+  return '<svg viewBox="' + (crop || '660 60 880 480') + '" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + DEFS + '<rect x="0" y="0" width="1920" height="540" fill="var(--pc,#8CC4E4)"/>' + s.far + s.mid + s.near + '</svg>';
 }
 
 /* ---------- a rocket, drawn for this screen (no real vehicle) ---------- */
@@ -898,7 +1061,7 @@ function load() {
     if (!d || !d.ok) throw new Error((d && d.error) || 'bad answer');
     const old = S.base || {}, tok = d.settings && d.settings.reload_token;
     // A part that failed this time keeps its last good copy
-    ['calendar', 'places', 'sports', 'news', 'space', 'photos', 'voice'].forEach(k => { if (d[k] && d[k].error && old[k] && !old[k].error) d[k] = old[k]; });
+    ['calendar', 'places', 'sports', 'news', 'space', 'photos', 'voice', 'trips'].forEach(k => { if (d[k] && d[k].error && old[k] && !old[k].error) d[k] = old[k]; });
     const first = !S.lastOk;
     S.err = ''; S.base = d; S.lastOk = Date.now(); save_(STORE, { t: S.lastOk, d });
     if (S.token !== null && tok !== undefined && String(tok) !== String(S.token)) { location.reload(); return; }
@@ -969,7 +1132,7 @@ function renderLight(slow) {
   orb.style.transform = `translate3d(${x.toFixed(0)}px,${y.toFixed(0)}px,0)`;
   orb.style.opacity = c.code >= 45 ? 0 : c.code === 3 ? .12 : 1;
   const kind = sun ? 'sun' : 'moon' + moonAge().toFixed(1);
-  if (orb.dataset.k !== kind) { orb.dataset.k = kind; orb.innerHTML = sun ? svg('<circle cx="50" cy="50" r="50" fill="#FFE9B0" opacity=".28"/><circle cx="50" cy="50" r="36" fill="#FFE9B0" opacity=".45"/><circle cx="50" cy="50" r="25" fill="#FFF6DC"/>', '0 0 100 100') : moonSvg(); }
+  if (orb.dataset.k !== kind) { orb.dataset.k = kind; orb.innerHTML = sun ? svg('<defs><radialGradient id="oGl"><stop offset=".2" stop-color="#FFF3CF" stop-opacity=".8"/><stop offset=".45" stop-color="#FFE9B0" stop-opacity=".34"/><stop offset="1" stop-color="#FFE9B0" stop-opacity="0"/></radialGradient><radialGradient id="oSun" cx=".42" cy=".4"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFF8E2"/><stop offset="1" stop-color="#FFE7A8"/></radialGradient></defs><circle cx="50" cy="50" r="86" fill="url(#oGl)"/><circle cx="50" cy="50" r="25" fill="url(#oSun)"/>', '0 0 100 100') : moonSvg(); }
   const amt = c.code === 0 ? .12 : c.code === 1 ? .5 : 1, cc = mix(mix('#FFFFFF', L.s[1], L.dark > .5 ? .72 : .18), '#8B97A8', c.code >= 61 ? .35 : c.code === 3 ? .12 : 0);
   document.querySelectorAll('.clouds').forEach((e, i) => { e.style.opacity = (amt * (i ? .8 : .55)).toFixed(2); e.style.color = cc; });
   setFx(w.fx, w.amt);
@@ -979,7 +1142,8 @@ function moonSvg() {
   const a = moonAge() / 29.530588, k = Math.cos(a * 2 * Math.PI), wax = a < .5, r = 30, rx = Math.abs(k) * r;
   // Lit part: a half circle plus or minus an ellipse
   const lit = `M50 ${50 - r}A${r} ${r} 0 0 ${wax ? 1 : 0} 50 ${50 + r}A${rx.toFixed(1)} ${r} 0 0 ${(k > 0) === wax ? 0 : 1} 50 ${50 - r}Z`;
-  return svg(`<circle cx="50" cy="50" r="46" fill="#DDE4FF" opacity=".12"/><circle cx="50" cy="50" r="${r}" fill="#4B5690" opacity=".6"/><path d="${lit}" fill="#F6F1DC"/>`, '0 0 100 100');
+  const sea = [[-9, -11, 6.5], [3, -14, 4], [-14, 2, 5], [-2, 3, 7.5], [10, -3, 5.5], [5, 14, 4.5], [-9, 14, 3.4]].map(([x, y, q]) => `<circle cx="${50 + x}" cy="${50 + y}" r="${q}"/>`).join('');
+  return svg(`<defs><radialGradient id="oMg"><stop offset=".3" stop-color="#DDE4FF" stop-opacity=".32"/><stop offset="1" stop-color="#DDE4FF" stop-opacity="0"/></radialGradient><clipPath id="oMc"><path d="${lit}"/></clipPath></defs><circle cx="50" cy="50" r="76" fill="url(#oMg)"/><circle cx="50" cy="50" r="${r}" fill="#4B5690" opacity=".6"/><path d="${lit}" fill="#F6F1DC"/><g clip-path="url(#oMc)" fill="#C9C3A8" opacity=".5">${sea}</g>`, '0 0 100 100');
 }
 function renderPlace() {
   const p = place(); if (!p) return;
@@ -1108,6 +1272,7 @@ function buildSlides() {
   if (hp) out.unshift({ k: 'help', tab: 'Recipe help', secs: 30, id: hp.id, html: `<div class="vc wn"><div class="rk0">${UI.pot}<span>${hp.from ? esc(hp.from) + '’s recipe needs a hand' : 'A recipe needs a hand'}</span></div><div class="big rn">${esc(hp.title)}</div><div class="para">${esc(cap(hp.site || 'That website'))} won’t let the screen read it. A PDF will work.</div><span class="pb">Show me how</span></div>` });
   const nr = freshRecipes().filter(r => !needsPdf(r))[0];
   if (nr) out.push({ k: 'recipe', tab: 'Recipe', secs: 22, id: nr.id, html: `<div class="vc"><div class="rk0">${UI.pot}<span>${nr.from ? 'From ' + esc(nr.from) : 'New in the recipe box'}</span></div><div class="big rn">${esc(nr.title)}</div><span class="pb">Open the recipe</span></div>` });
+  trips().slice(0, 1).forEach(t => { const w = tripWords(t); out.push({ k: 'trip', tab: w.tab, secs: 24, html: `<div class="trp"><div class="tx">${w.n !== '' ? `<div class="nb">${w.n}</div>` : ''}<div class="wd">${esc(w.w)}${w.own ? '' : ' ' + esc(t.title)}</div><div class="sb">${esc(w.sub)}</div></div><div class="pc0">${tripArt()}</div></div>` }); });
   const rows = teams().map(teamRow).filter(Boolean).sort((x, y) => x.rank - y.rank);
   const g = S.golf;
   if (g && g.next && !g.cur && rows.length < 5) rows.push({ html: `<div class="tm"><span class="bdg" style="background:#1F5C3A;color:#fff">PGA</span><div class="x"><div class="a">${esc(g.next.name)}</div><div class="b">Next PGA Tour event, starts ${esc(relDay(new Date(g.next.start)))}</div></div></div>` });
@@ -1455,7 +1620,7 @@ const scan = (url, words) => { const q = url && qr(url); return q ? `<div class=
 function openView(kind, arg) {
   stopNote(); PH.stop(); pdfClose();
   V.open = true; V.kind = kind; V.back = null; $('view').className = ''; void $('view').offsetWidth; $('view').className = 'on';
-  ({ calendar: viewCalendar, weather: viewWeather, sports: viewSports, golf: viewGolf, news: viewNews, launch: viewLaunch, voice: viewVoice, recipes: viewRecipes, recipe: viewRecipe, help: viewRecipe }[kind] || closeAll)(arg);
+  ({ trip: viewTrip, calendar: viewCalendar, weather: viewWeather, sports: viewSports, golf: viewGolf, news: viewNews, launch: viewLaunch, voice: viewVoice, recipes: viewRecipes, recipe: viewRecipe, help: viewRecipe }[kind] || closeAll)(arg);
   bumpIdle();
 }
 function closeAll() {
@@ -1515,6 +1680,30 @@ function viewCalendar(sel, mode) {
   $('vcal').innerHTML = `<div class="sg">${['month', 'week', 'day'].map(k => `<button class="btn${k === word ? ' on' : ''}" data-cal="${k}">${cap(k)}</button>`).join('')}</div><div class="mv">${arrow(-1, first <= from)}<button class="btn" data-cal="0"${here && sameDay(C.sel, t0) ? ' disabled' : ''}>Today</button>${arrow(1, addDays(last, 1) >= to)}</div>`;
 }
 function calTap(k) { if (/^[a-z]+$/.test(k)) viewCalendar(V.cal.sel, k); else viewCalendar(+k ? calStep(+k) : startOfDay(nowD()), V.cal.mode); }
+/* ---------- a trip to look forward to (the Trips tab) ---------- */
+const trips = () => { const t = S.base && S.base.trips, n = now(); return (Array.isArray(t) ? t : []).filter(x => x && x.title && Date.parse(x.start) && Date.parse(x.end || x.start) > n - 6 * HOUR).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)); };
+const tripArt = () => svg(`<defs><linearGradient id="tS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B6CB8"/><stop offset=".5" stop-color="#F0A08A"/><stop offset="1" stop-color="#FFD98C"/></linearGradient><linearGradient id="tW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B98F"/><stop offset=".3" stop-color="#3FA0B4"/><stop offset="1" stop-color="#1B6E8C"/></linearGradient><radialGradient id="tG"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".35" stop-color="#FFE9A8" stop-opacity=".7"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+  <rect width="640" height="360" fill="url(#tS)"/><circle cx="330" cy="196" r="120" fill="url(#tG)"/><circle cx="330" cy="196" r="32" fill="#FFF8E0"/>
+  <g fill="#fff"><path d="M60 118a16 16 0 0 1 30-8a20 20 0 0 1 36 4a13 13 0 0 1 8 25H66a11 11 0 0 1-6-21Z" opacity=".45"/><path d="M396 74a11 11 0 0 1 21-6a14 14 0 0 1 25 3a9 9 0 0 1 6 18H400a8 8 0 0 1-4-15Z" opacity=".4"/></g>
+  <path d="M489 215C493 160 510 96 548 40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".3"/><path d="M491 215C495 162 511 100 546 46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/><g transform="translate(549 38) rotate(33)"><path d="M0-15C4-9 4.500-2 4 8H-4C-4.500-2-4-9 0-15Z" fill="#fff"/><path d="M0-15C4-9 4.500-2 4 8H.500Z" fill="#C9D3E4"/><path d="M-4 3l-4 7h4ZM4 3l4 7H4Z" fill="#2A3358"/><path d="M-3 9h6L0 22Z" fill="#FFB23E"/></g>
+  <rect y="215" width="640" height="145" fill="url(#tW)"/><path d="M300 219h60v3h-60ZM286 229h88v3h-88ZM304 240h54v3h-54ZM276 252h108v4H276ZM300 266h62v4h-62Z" fill="#FFF3C8" opacity=".75"/><path d="M30 236q60-6 120 0q-60 5-120 0ZM430 246q70-7 140 0q-70 6-140 0ZM90 262q50-6 100 0q-50 5-100 0Z" fill="#fff" opacity=".28"/>
+  <path d="M438 268C446 254 470 250 492 254C512 258 524 268 540 270C530 278 508 280 484 278C464 277 446 276 438 268Z" fill="#7F8C96"/><path d="M438 268C446 254 470 250 492 254C480 256 462 262 452 272C446 272 441 271 438 268Z" fill="#98A5AE"/><circle cx="451" cy="263" r="1.800" fill="#24303C"/><path d="M430 277h122" stroke="#fff" stroke-width="2.500" opacity=".5" stroke-linecap="round"/>
+  <path d="M0 318C120 288 260 296 380 312S560 330 640 322V360H0Z" fill="#F3D9A4"/><path d="M0 318C120 288 260 296 380 312S560 330 640 322V328C560 336 480 330 380 319S120 296 0 326Z" fill="#fff" opacity=".55"/><path d="M0 346C160 330 400 338 640 348V360H0Z" fill="#E2BE82"/>
+  <g><path d="M104 340C96 280 104 214 138 150L149 154C122 214 116 280 124 340Z" fill="#7A5638"/><path d="M104 340C96 280 104 214 138 150L142 151C112 214 106 280 112 340Z" fill="#9A7350"/><path d="M103 320l20 2M102 298l20 1M103 276l18 0M106 254l16 1M111 232l15 2M118 210l14 3M126 188l13 4M134 168l12 4" stroke="#5B3D26" stroke-width="2" opacity=".5"/>
+  <g fill="#1F6B52"><path d="M143 152C120 120 82 112 48 128C80 128 110 138 143 152Z"/><path d="M143 152C112 146 78 160 62 194C84 172 112 160 143 152Z"/><path d="M143 152C140 112 112 84 74 82C104 94 128 118 143 152Z"/><path d="M143 152C150 112 180 88 218 90C188 100 164 122 143 152Z"/><path d="M143 152C172 128 210 128 236 150C206 144 176 146 143 152Z"/><path d="M143 152C176 154 202 176 208 208C190 182 170 164 143 152Z"/></g><g fill="#3C9A73" opacity=".7"><path d="M143 152C120 120 82 112 48 128C84 120 116 128 143 152Z"/><path d="M143 152C140 112 112 84 74 82C108 88 134 112 143 152Z"/><path d="M143 152C150 112 180 88 218 90C184 96 158 118 143 152Z"/><path d="M143 152C172 128 210 128 236 150C206 136 174 138 143 152Z"/></g><circle cx="139" cy="158" r="6" fill="#5B3D26"/><circle cx="150" cy="159" r="6" fill="#6E4B30"/></g>
+  <g transform="translate(196 300)"><path d="M0 34L30-22" stroke="#7A5638" stroke-width="3"/><path d="M-14-8C0-34 40-44 66-22Z" fill="#D8483E"/><path d="M12-15C16-30 26-36 38-36C36-28 36-24 38-19ZM-14-8C-8-20 2-29 14-33C8-26 4-18 2-11Z" fill="#fff"/><path d="M22 36h46l8-10l-4-2l-8 8H26Z" fill="#2C7A8C"/></g>`, '0 0 640 360', 'xMidYMid slice');
+function tripWords(t) { // { n, w, sub }: the big number, the words after it, and the line below
+  const s = new Date(t.start), e = new Date(t.end || t.start), n = now(), d = dayDiff(s), when = dayName(s) + ', ' + monthDay(s);
+  if (n < +s) return d > 0 ? { n: d, w: d === 1 ? 'day until' : 'days until', sub: 'We leave ' + when, tab: cap(t.title) + ', ' + d + (d === 1 ? ' day' : ' days') } : { n: '', w: 'Today we leave for', sub: 'at ' + timeStr(s), tab: cap(t.title) + ' today!' };
+  const k = -d, all = Math.round((startOfDay(e) - startOfDay(s)) / DAY) + 1, p = (t.plan || [])[k];
+  return { n: '', w: p ? p.t : 'We’re in', sub: 'Day ' + (k + 1) + ' of ' + all + (p && p.d ? '. ' + p.d : ''), tab: cap(t.title) + ', day ' + (k + 1), on: k, own: !!p };
+}
+function viewTrip(i) {
+  const t = trips()[+i || 0]; if (!t) { closeAll(); return; } V.tid = +i || 0;
+  const w = tripWords(t), s0 = startOfDay(new Date(t.start));
+  setView(cap(t.title), `<div class="pane tpic" style="flex:50 1 0">${tripArt()}<div class="tov">${w.on == null ? `<div class="k">${w.n === '' ? 'Today we leave for ' + esc(t.title) : esc(cap(t.title)) + ' in'}</div><div class="cd" id="tcd">${cdHtml(Date.parse(t.start) - now())}</div>` : `<div class="k">${esc(w.sub.split('. ')[0])}</div><div class="kk">${esc(w.w)}</div>`}</div></div>`
+    + `<div class="pane" style="flex:50 1 0"><div class="h2" style="font-size:2.2rem">${fmt(s0, { month: 'long', day: 'numeric' })} to ${s0.getMonth() === new Date(t.end).getMonth() ? new Date(t.end).getDate() : monthDay(new Date(t.end))}</div>${(t.plan || []).map((p, k) => { const d = addDays(s0, k); return `<div class="tday${w.on === k ? ' on' : ''}"><div class="td"><b>${shortDay(d)}</b>${fmt(d, { month: 'short', day: 'numeric' })}</div><div><div class="n">${esc(p.t)}</div>${p.d ? `<div class="t">${esc(p.d)}</div>` : ''}</div></div>`; }).join('')}</div>`);
+}
 /* ---------- weather ---------- */
 function viewWeather(i) {
   const list = places(), p = list[i == null ? S.placeIdx : i]; if (!p) { closeAll(); return; }
@@ -1815,6 +2004,7 @@ function demo() {
     news: { items: [['Spring Sports Signups Are Open!', 'Special Olympics Pennsylvania', 7, 'Spring sports sign-ups are officially open. Choose the sports you want to play this season, then follow the steps on the Play a Sport page.'], ['Armstrong County polar plunge raises money for Special Olympics', 'WPXI', 1], ['Bocce ball back in season in Erie', 'Erie News Now', 6], ['Athletes get letterman jackets', 'WCTV', 3], ['Athletes hit the lanes for the state bowling tournament', 'CBS News', 5], ['High school earns national recognition for inclusion', 'Berks Weekly', 9]].map(n => ({ title: n[0], source: n[1], date: at(-n[2], 10), text: n[3] || '', link: 'https://specialolympicspa.org/' })) },
     space: { items: [{ title: 'Live coverage: Arianespace to launch Metop-SGB1', date: at(0, 8), link: 'https://spaceflightnow.com/', text: 'The satellite is the second in a pair of polar-orbiting spacecraft that monitor weather and climate.' }] },
     photos: { ids: ['p0', 'p1', 'p2', 'p3', 'p4'] }, voice: { notes: [{ id: 'v1', from: 'the grandkids', created: new Date(now() - HOUR).toISOString() }, { id: 'v2', from: 'your sister', created: new Date(now() - 3 * DAY).toISOString() }] },
+    trips: params.trip === '0' ? [] : [{ title: 'the beach', start: at(params.trip ? +params.trip : 23, 9), end: at((params.trip ? +params.trip : 23) + 3, 17), plan: [['Drive to the shore', 'Leave after breakfast'], ['Beach day', 'Lunch on the boardwalk'], ['Lighthouse', 'Climb it before it gets hot'], ['Home again', '']].map(p => ({ t: p[0], d: p[1] })) }],
     birthdays: params.bday ? String(params.bday).split(',').map(n => ({ name: n, message: 'Happy birthday, ' + n + '!' })) : [],
     recipes: [
       { id: 'r1', title: 'Chicken Pot Pie', from: 'Grandma', added: new Date(now() - 2 * HOUR).toISOString(), site: 'example.com', link: 'https://example.com/pot-pie', serves: '8', time: '1 hr 10 min', ok: true, ingredients: ['1 pound boneless chicken breast, cubed', '1 cup sliced carrots', '1 cup frozen peas', '½ cup sliced celery', '⅓ cup butter', '⅓ cup chopped onion', '⅓ cup all-purpose flour', '½ teaspoon salt', '¼ teaspoon black pepper', '1 ¾ cups chicken broth', '⅔ cup milk', '2 unbaked 9-inch pie crusts'], steps: ['Heat the oven to 425°F.', '## The filling', 'Put the chicken, carrots, peas and celery in a saucepan, cover with water and boil for 15 minutes. Drain and set aside.', 'Cook the onion in the butter over medium heat until soft, 5 to 7 minutes. Stir in the flour, salt and pepper.', 'Slowly stir in the broth and milk. Simmer until thick, 5 to 10 minutes.', '## The pie', 'Spread the chicken mixture in the bottom crust and pour the sauce over it.', 'Cover with the top crust, seal the edges and cut a few slits in the top.', 'Bake until golden brown and bubbling, 30 to 35 minutes. Let it cool for 10 minutes before serving.'] },
@@ -1857,7 +2047,16 @@ $('cele').addEventListener('click', hideCele); $('lshow').addEventListener('clic
   const q = rng(17); const star = () => { const z = q(); return `<i style="left:${(q() * 100).toFixed(1)}%;top:${(q() * 100).toFixed(1)}%;width:${(.16 + z * .26).toFixed(2)}vh;height:${(.16 + z * .26).toFixed(2)}vh;opacity:${(.35 + z * .65).toFixed(2)};animation-delay:${(q() * 4).toFixed(1)}s"></i>`; };
   $('stars').innerHTML = Array.from({ length: 84 }, star).join(''); $('tw').innerHTML = Array.from({ length: 6 }, star).join('');
   // Two bands of cloud, each drawn once and repeated so the drift never shows a seam
-  const band = (seed, n, y0, y1, k) => { const a = rng(seed); let s = ''; for (let i = 0; i < n; i++) { const x = (i + a() * .7) / n * 1920, y = y0 + a() * (y1 - y0), w = (150 + a() * 230) * k, h = w * .13; const one = X => `<g transform="translate(${X.toFixed(0)} ${y.toFixed(0)})" opacity="${(.55 + a() * .45).toFixed(2)}"><rect x="0" y="0" width="${w.toFixed(0)}" height="${h.toFixed(0)}" rx="${(h / 2).toFixed(0)}"/><rect x="${(w * .16).toFixed(0)}" y="${(-h * .72).toFixed(0)}" width="${(w * .5).toFixed(0)}" height="${(h * 1.1).toFixed(0)}" rx="${(h * .5).toFixed(0)}"/><rect x="${(w * .3).toFixed(0)}" y="${(-h * 1.3).toFixed(0)}" width="${(w * .24).toFixed(0)}" height="${(h * 1.1).toFixed(0)}" rx="${(h * .5).toFixed(0)}"/></g>`; const keep = one(x); s += keep + keep.replace(/translate\((-?\d+)/, (m, v) => 'translate(' + (+v + 1920)) + (x + w > 1920 ? keep.replace(/translate\((-?\d+)/, (m, v) => 'translate(' + (+v - 1920)) : ''); } return `<svg viewBox="0 0 3840 335" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${s}</svg>`; };
+  const band = (seed, n, y0, y1, k) => {
+    const a = rng(seed), ring = (x, y, r) => `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0Z`; let s = '';
+    for (let i = 0; i < n; i++) {
+      const x = (i + a() * .7) / n * 1920, y = y0 + a() * (y1 - y0), w = (170 + a() * 230) * k, h = w * .2, op = (.55 + a() * .45).toFixed(2); let body = `M${(h * .3).toFixed(1)} ${(-h * .5).toFixed(1)}v${(h * .5).toFixed(1)}H${(w - h * .3).toFixed(1)}v${(-h * .5).toFixed(1)}Z`, lit = '';
+      const m = 7; for (let q = 0; q < m; q++) { const u = q / (m - 1), up = Math.sin(Math.PI * (.12 + .76 * u)), r = h * (.24 + .5 * up * (.75 + a() * .5)), cx = h * .3 + u * (w - h * .6); body += ring(cx, -Math.max(r, h * .26 * up + r * .55), r); if (r > h * .34) lit += ring(cx - r * .16, -Math.max(r, h * .26 * up + r * .55) - r * .14, r * .72); }
+      const one = X => `<g transform="translate(${X.toFixed(0)} ${y.toFixed(0)})" opacity="${op}"><path d="${body}"/><path d="${lit}" fill="#fff" opacity=".3"/><path d="M${(h * .1).toFixed(1)} ${(-h * .06).toFixed(1)}h${(w - h * .2).toFixed(1)}l${(-h * .5).toFixed(1)} ${(h * .16).toFixed(1)}H${(h * .7).toFixed(1)}Z" opacity=".55"/></g>`;
+      s += one(x) + one(x + 1920) + (x + w > 1920 ? one(x - 1920) : '');
+    }
+    return `<svg viewBox="0 0 3840 335" preserveAspectRatio="xMinYMin meet" fill="currentColor" aria-hidden="true">${s}</svg>`;
+  };
   const cl = document.querySelectorAll('.clouds'); cl[0].innerHTML = band(29, 7, 40, 190, .8); cl[1].innerHTML = band(31, 5, 90, 270, 1.15);
   $('birds').innerHTML = svg('<g fill="none" stroke="#24304A" stroke-width="3" stroke-linecap="round"><path d="M10 24Q18 14 24 22Q30 14 38 24"/><path d="M42 12Q49 4 54 11Q59 4 66 12"/><path d="M62 32Q69 24 74 31Q79 24 86 32"/></g>', '0 0 96 42');
 }
@@ -1865,7 +2064,7 @@ const startedAt = Date.now();
 restore(); renderClock(); load(); nextPlace(); photoTimer();
 setInterval(load, 5 * MIN);
 setInterval(() => { renderClock(); loadLaunches(); }, 10000);
-setInterval(() => { tickLaunch(); const l = curLaunch(), v = $('vcd'); if (v && l && V.lid) { const x = S.launches.list.find(q => q.id === V.lid); if (x) v.innerHTML = cdHtml(x.net - now()); } launchWatch(); }, 1000);
+setInterval(() => { tickLaunch(); const tc = $('tcd'), tr = tc && trips()[V.tid || 0]; if (tr) tc.innerHTML = cdHtml(Date.parse(tr.start) - now()); const l = curLaunch(), v = $('vcd'); if (v && l && V.lid) { const x = S.launches.list.find(q => q.id === V.lid); if (x) v.innerHTML = cdHtml(x.net - now()); } launchWatch(); }, 1000);
 setInterval(() => { if (!S.base || busy()) return; renderLight(); renderAgenda(); renderStale(); festive(); }, MIN);
 setInterval(() => { // during a game, or just before one, look at the scores every 2 minutes instead of 10
   const n = now(), hot = allGamesSafe().some(g => { const t = Date.parse(g.date); return g.state === 'in' || (g.state === 'pre' && !g.tbd && t - n < 15 * MIN && n - t < 4 * HOUR); });
