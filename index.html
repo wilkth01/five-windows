@@ -258,6 +258,11 @@ main { flex: 1 1 auto; min-height: 0; display: flex; padding: .2rem 1.6rem 1.6re
 .rk0 { display: flex; align-items: center; font-size: 1.5rem; color: var(--sub); margin-bottom: .5rem; } .rk0 svg { width: 2.2rem; height: 2.2rem; margin-right: .7rem; color: var(--mark); }
 .vc .rn { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 2.35rem; }
 #strip.tight .pl { font-size: 1.32rem; padding: 0 .55rem; } #strip.tight .pl .ic { width: 1.9rem; height: 1.9rem; margin-right: .35rem; } #strip.tight .pl::after { left: .55rem; right: 1rem; }
+.li.rc .new.w { background: #FFD479; color: #12173C; }
+.vc.wn { border-left: .55rem solid #FFB92E; padding-left: 1.3rem; } .vc.wn .rn { -webkit-line-clamp: 2; } .vc.wn .para { margin: .6rem 0 0; }
+.help .hc { display: flex; } .help .hc > div { flex: 1; min-width: 0; } .help .hc > div + div { margin-left: 2.2rem; }
+.help .rh { font-size: 1.75rem; font-weight: 600; margin: .7rem 0 .2rem; } .help .stp { display: flex; font-size: 1.6rem; line-height: 1.36; padding: .6rem 0; border-top: 1px solid var(--rule); } .help .stp .n { flex: 0 0 2rem; font-weight: 600; color: var(--mark); } .help b { font-weight: 600; }
+.pane.pdf { flex: 1; background: #fff; color: #12302F; padding: 1.2rem 30px; } .pdf .pg { margin: 0 auto 1.6rem; } .pdf .pg canvas { display: block; width: 100%; height: 100%; }
 #strip.tight .go { font-size: 1.38rem; padding: 0 .85rem; margin-left: .6rem; } #strip.tight .go svg { width: 1.6rem; height: 1.6rem; margin-right: .4rem; } #strip.tight .go i { margin-left: .4rem; font-size: 1.2rem; }
 
 /* birthday */
@@ -965,10 +970,10 @@ function renderPlace() {
   if (al) el.textContent = al.event + (al.ends ? ' until ' + (dayDiff(new Date(al.ends)) === 0 ? '' : relDay(new Date(al.ends)) + ' at ') + timeStr(new Date(al.ends)) : '');
 }
 function renderStrip() {
-  const list = places(), fresh = freshNotes().length, vo = voiceNotes().length, ph = photoIds().length, rc = recipes().length || setting('mail_address', ''), nr = freshRecipes().length;
+  const list = places(), fresh = freshNotes().length, vo = voiceNotes().length, ph = photoIds().length, rc = recipes().length || setting('mail_address', ''), nr = freshRecipes().filter(r => !needsPdf(r)).length, hp = recipeHelp().length;
   $('strip').className = [ph, rc, vo].filter(Boolean).length > 2 ? 'tight' : '';
   $('strip').innerHTML = list.map((p, i) => `<button class="pl${i === S.placeIdx ? ' on' : ''}" data-p="${i}"><span class="ic">${iconOf(p.current)}</span>${esc(p.name)}<b>${p.current.temp}°</b></button>`).join('')
-    + (ph ? `<button class="go" data-v="album">${UI.photo}Photos</button>` : '') + (rc ? `<button class="go" data-v="recipes">${UI.pot}Recipes${nr ? `<i>${nr}</i>` : ''}</button>` : '') + (vo ? `<button class="go" data-v="voice">${UI.mic}Messages${fresh ? `<i>${fresh}</i>` : ''}</button>` : '');
+    + (ph ? `<button class="go" data-v="album">${UI.photo}Photos</button>` : '') + (rc ? `<button class="go" data-v="recipes">${UI.pot}Recipes${hp ? '<i>!</i>' : nr ? `<i>${nr}</i>` : ''}</button>` : '') + (vo ? `<button class="go" data-v="voice">${UI.mic}Messages${fresh ? `<i>${fresh}</i>` : ''}</button>` : '');
 }
 
 /* ---------- clock and greeting ---------- */
@@ -1073,7 +1078,9 @@ function teamRow(t) {
 function buildSlides() {
   const b = S.base || {}, out = [], fresh = freshNotes();
   if (fresh.length) out.push({ k: 'voice', tab: fresh.length > 1 ? 'Messages' : 'Message', secs: 25, html: `<div class="vc"><div class="big">${fresh.length > 1 ? fresh.length + ' new voice messages' : 'A voice message<br>' + esc(noteFrom(fresh[0]))}</div><div class="wave">${Array.from({ length: 22 }, (_, i) => `<i style="transform:scaleY(${(.25 + .75 * Math.abs(Math.sin(i * 1.3) * Math.cos(i * .47))).toFixed(2)})"></i>`).join('')}</div><span class="pb">${UI.play}Play</span></div>`, id: fresh[0].id });
-  const nr = freshRecipes()[0];
+  const hp = recipeHelp()[0];
+  if (hp) out.unshift({ k: 'help', tab: 'Recipe help', secs: 30, id: hp.id, html: `<div class="vc wn"><div class="rk0">${UI.pot}<span>${hp.from ? esc(hp.from) + '’s recipe needs a hand' : 'A recipe needs a hand'}</span></div><div class="big rn">${esc(hp.title)}</div><div class="para">${esc(cap(hp.site || 'That website'))} won’t let the screen read it. A PDF will work.</div><span class="pb">Show me how</span></div>` });
+  const nr = freshRecipes().filter(r => !needsPdf(r))[0];
   if (nr) out.push({ k: 'recipe', tab: 'Recipe', secs: 22, id: nr.id, html: `<div class="vc"><div class="rk0">${UI.pot}<span>${nr.from ? 'From ' + esc(nr.from) : 'New in the recipe box'}</span></div><div class="big rn">${esc(nr.title)}</div><span class="pb">Open the recipe</span></div>` });
   const rows = teams().map(teamRow).filter(Boolean).sort((x, y) => x.rank - y.rank);
   const g = S.golf;
@@ -1108,7 +1115,8 @@ function showTab(i) {
 }
 function refreshSlides() { // new data: rebuild without jumping
   const k = S.slides[S.tab] && S.slides[S.tab].k; if (k === 'news') S.newsAt = S.slides[S.tab].at; S.slides = buildSlides();
-  const i = Math.max(0, S.slides.findIndex(s => s.k === k)); showTab(S.slides[0].k === 'voice' && k !== 'voice' ? 0 : i);
+  const i = Math.max(0, S.slides.findIndex(s => s.k === k)), h = S.slides[0].k === 'help' && S.helpSeen !== S.slides[0].id; if (h) S.helpSeen = S.slides[0].id; // a new recipe alert comes up right away
+  showTab(h || (S.slides[0].k === 'voice' && k !== 'voice') ? 0 : i);
 }
 
 /* ==================================================================== */
@@ -1419,12 +1427,13 @@ function qr(text, size) {
 }
 const scan = (url, words) => { const q = url && qr(url); return q ? `<div class="scan">${q}<p>${words}</p></div>` : ''; };
 function openView(kind, arg) {
-  stopNote(); PH.stop();
+  stopNote(); PH.stop(); pdfClose();
   V.open = true; V.kind = kind; V.back = null; $('view').className = ''; void $('view').offsetWidth; $('view').className = 'on';
-  ({ calendar: viewCalendar, weather: viewWeather, sports: viewSports, golf: viewGolf, news: viewNews, launch: viewLaunch, voice: viewVoice, recipes: viewRecipes, recipe: viewRecipe }[kind] || closeAll)(arg);
+  ({ calendar: viewCalendar, weather: viewWeather, sports: viewSports, golf: viewGolf, news: viewNews, launch: viewLaunch, voice: viewVoice, recipes: viewRecipes, recipe: viewRecipe, help: viewRecipe }[kind] || closeAll)(arg);
   bumpIdle();
 }
 function closeAll() {
+  pdfClose();
   const was = V.open; clearTimeout(V.idle); stopNote(); V.open = false; V.token = (V.token || 0) + 1; $('view').className = ''; $('vbody').innerHTML = '';
   PH.stop(); hideLshow(); if (was && S.base) { renderClock(); showTab(S.tab); } photoTimer();
 }
@@ -1550,23 +1559,109 @@ const recipes = () => { const r = S.base && S.base.recipes; return Array.isArray
 const freshRecipes = () => { const p = load_(STORE + ':recipes', {}); return recipes().filter(r => !p[r.id] && now() - Date.parse(r.added) < 14 * DAY); };
 const recipeSize = () => Math.max(.8, Math.min(1.7, +load_(STORE + ':rsize', 1) || 1));
 const servesText = r => !r.serves ? '' : /^\d+$/.test(r.serves) ? 'Serves ' + r.serves : 'Makes ' + r.serves;
+/* ---------- recipes sent as a PDF: shown as pages, blank margins trimmed ---------- */
+const PDF_AT = window.__guard && (window.__guard.safe || window.__guard.preview) ? '../pdf/' : 'pdf/';
+let pdfLib = null;
+function pdfReader() { // the reader is big, so it is only fetched when a PDF is opened
+  return pdfLib || (pdfLib = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = PDF_AT + 'pdf.min.js';
+    s.onload = () => { const L = window.pdfjsLib; if (!L) { no(new Error('reader')); return; } L.GlobalWorkerOptions.workerSrc = PDF_AT + 'pdf.worker.min.js'; ok(L); };
+    s.onerror = () => { s.remove(); no(new Error('reader')); }; document.head.appendChild(s);
+  }).catch(e => { pdfLib = null; throw e; }));
+}
+function pdfBytes(id) {
+  if (S.pdfHold && S.pdfHold.id === id) return Promise.resolve(S.pdfHold.by.slice());
+  return fetch(API + (API.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(KEY) + '&pdf=' + encodeURIComponent(id), { cache: 'no-store' }).then(r => r.json()).then(j => {
+    if (!j || !j.b64) throw new Error((j && j.error) || 'no file');
+    const bin = atob(j.b64), by = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) by[i] = bin.charCodeAt(i);
+    S.pdfHold = { id, by }; return by.slice();
+  });
+}
+const pdfZoomNow = () => Math.max(.5, Math.min(1, +load_(STORE + ':pdfz', .75) || .75));
+function pdfClose() { const p = S.pdf; S.pdf = null; if (p) { if (p.io) p.io.disconnect(); if (p.doc) p.doc.destroy().catch(() => {}); } }
+// The part of a page that has something on it, as fractions of the page
+async function pdfInk(page) {
+  const v = page.getViewport({ scale: 1 }), k = Math.min(240 / v.width, 2400 / v.height), w = Math.max(1, Math.round(v.width * k)), h = Math.max(1, Math.round(v.height * k));
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true, alpha: false });
+  await page.render({ canvasContext: g, viewport: page.getViewport({ scale: k }) }).promise;
+  const d = g.getImageData(0, 0, w, h).data; let x0 = w, x1 = -1, y0 = h, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (d[i] < 236 || d[i + 1] < 236 || d[i + 2] < 236) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  c.width = c.height = 0;
+  return x1 < 0 ? null : { x0: Math.max(0, x0 / w - .015), x1: Math.min(1, (x1 + 1) / w + .015), y0: Math.max(0, y0 / h - 4 / h), y1: Math.min(1, (y1 + 1) / h + 4 / h) };
+}
+async function viewPdf(r, back) {
+  setView(r.title, '<div class="pane pdf"><div class="para">Opening the recipe…</div></div>', back);
+  const me = S.pdf = { id: r.id }, box = $('vbody').querySelector('.pdf'), gone = () => S.pdf !== me;
+  try {
+    const got = await Promise.all([pdfReader(), pdfBytes(r.id)]); if (gone()) return;
+    const doc = await got[0].getDocument({ data: got[1], isEvalSupported: false, disableFontFace: false, useSystemFonts: true, verbosity: 0 }).promise;
+    if (gone()) { doc.destroy(); return; } me.doc = doc; me.pages = [];
+    for (let n = 1; n <= Math.min(doc.numPages, 40); n++) {
+      const page = await doc.getPage(n), ink = await pdfInk(page); if (gone()) return;
+      if (ink) me.pages.push({ page, ink });                       // blank pages are left out
+      if (me.pages.length === 1 && ink && doc.numPages > 1) pdfLay(me, box);   // show the first page while the rest are read
+    }
+    if (!me.pages.length) throw new Error('blank');
+    pdfLay(me, box); bumpIdle();
+  } catch (e) {
+    if (gone()) return; pdfClose();
+    box.className = 'pane'; box.innerHTML = `<div class="para" style="font-size:2rem">${/password/i.test(String(e && (e.name || '')) + e) ? 'This PDF is locked with a password, so the screen can’t open it. Make a new one without a password and email it again.' : /blank/.test(String(e)) ? 'This PDF is empty. Make it again and email it to the screen.' : 'The recipe didn’t open. Check that the screen is online, then go back and try again.'}</div>`;
+  }
+}
+// Pages are drawn in strips as they come into sight and let go afterwards: the frame has little memory
+function pdfLay(me, box) {
+  if (me.io) me.io.disconnect();
+  const at = box.scrollHeight > box.clientHeight ? box.scrollTop / box.scrollHeight : 0, x0 = Math.min(...me.pages.map(p => p.ink.x0)), x1 = Math.max(...me.pages.map(p => p.ink.x1));
+  const wide = Math.max(...me.pages.map(p => (x1 - x0) * p.page.getViewport({ scale: 1 }).width)), W = Math.round(Math.min(box.clientWidth - 60, wide * 4.1) * pdfZoomNow()), dpr = Math.min(1.5, window.devicePixelRatio || 1); box.innerHTML = '';
+  me.io = new IntersectionObserver(es => es.forEach(e => {
+    const el = e.target; el.near = e.isIntersecting;
+    if (!el.near) { if (el.firstChild && !el.busy) { el.firstChild.width = 0; el.innerHTML = ''; } return; }
+    if (el.firstChild || el.busy) return;
+    el.busy = true; me.line = (me.line || Promise.resolve()).then(async () => {
+      if (S.pdf !== me || !el.near || !el.isConnected) return;
+      const c = document.createElement('canvas'); c.width = Math.ceil(W * dpr); c.height = Math.ceil(el.h * dpr);
+      await el.pg.render({ canvasContext: c.getContext('2d', { alpha: false }), viewport: el.pg.getViewport({ scale: el.k * dpr, offsetX: -el.ox * dpr, offsetY: -el.oy * dpr }) }).promise;
+      if (el.isConnected && el.near) el.replaceChildren(c); else c.width = 0;
+    }).catch(() => {}).then(() => { el.busy = false; });
+  }), { root: box, rootMargin: '900px 0px' });
+  me.pages.forEach(p => {
+    const v = p.page.getViewport({ scale: 1 }), k = W / ((x1 - x0) * v.width), H = (p.ink.y1 - p.ink.y0) * v.height * k, sheet = document.createElement('div'); sheet.className = 'pg'; sheet.style.width = W + 'px';
+    for (let y = 0; y < H; y += 1100) { const el = document.createElement('div'); el.h = Math.min(1100, Math.ceil(H - y)); el.pg = p.page; el.k = k; el.ox = x0 * v.width * k; el.oy = p.ink.y0 * v.height * k + y; el.style.height = el.h + 'px'; sheet.appendChild(el); me.io.observe(el); }
+    box.appendChild(sheet);
+  });
+  box.scrollTop = at * box.scrollHeight;
+}
+
+/* ---------- a website the screen can't read: how to send the recipe as a PDF ---------- */
+const needsPdf = r => !r.ok && !r.pdf && !r.ingredients.length && !r.steps.length;
+const recipeHelp = () => { const p = load_(STORE + ':nohelp', {}); return recipes().filter(r => needsPdf(r) && !p[r.id] && now() - Date.parse(r.added) < 7 * DAY); };
+function viewPdfHelp(r, back) {
+  const to = setting('mail_address', ''), site = r.site || 'That website', st = (n, t) => `<div class="stp"><span class="n">${n}</span><span>${t}</span></div>`, asked = recipeHelp().some(x => x.id === r.id);
+  setView(r.title, `<div class="pane help" style="flex:67 1 0"><div class="para" style="font-size:1.75rem;margin-bottom:.5rem">${esc(cap(site))} doesn’t let the screen read its recipes. Send this one as a PDF and the whole recipe shows up here.</div><div class="hc"><div><div class="rh">On an iPhone or iPad</div>`
+    + st(1, 'Point the camera at the code to open the recipe in Safari.') + st(2, 'Tap <b>Share</b> (a square with an arrow). If you don’t see it, tap the three dots first.') + st(3, 'Tap <b>Options</b> near the top, choose <b>Reader PDF</b>, and go back. That leaves out the ads.') + st(4, 'Tap <b>Mail</b> and send it to the address on the right.')
+    + '</div><div><div class="rh">On a computer</div>' + st(1, 'Open the recipe and click the page’s own <b>Print</b> button. That leaves out the story and the ads.') + st(2, 'For the printer, choose <b>Save as PDF</b>.') + st(3, 'In <b>More settings</b>, turn off Headers and footers.') + st(4, 'Email the file to the address on the right.')
+    + `</div></div></div><div class="pane" style="flex:33 1 0">${r.link ? qr(r.link, '17rem') : ''}<div class="para" style="margin-top:.8rem">${r.link ? 'Scan to open the recipe.' : ''}</div><div class="para" style="margin-bottom:.2rem">Send the PDF to</div><div class="para" style="font-size:1.7rem;font-weight:600;overflow-wrap:anywhere">${esc(to)}</div>${asked ? '<button class="pb" data-nohelp="1" style="background:none;color:var(--mark);padding-left:0;font-size:1.5rem">Stop reminding me</button>' : ''}</div>`, back);
+  $('vtools').className = '';
+}
+
 function viewRecipes() {
   const p = load_(STORE + ':recipes', {}), list = recipes(), to = setting('mail_address', '');
-  setView('Recipes', `<div class="pane" style="flex:${to ? 66 : 100} 1 0;padding:.9rem 1.3rem">${list.map(r => `<button class="li rc" data-r="${esc(r.id)}"><span class="x"><div class="h">${esc(r.title)}</div><div class="f">${esc([r.from && 'From ' + r.from, r.added && relDay(new Date(r.added)), r.site].filter(Boolean).join(', '))}</div></span>${!p[r.id] && now() - Date.parse(r.added) < 14 * DAY ? '<span class="new">New</span>' : ''}<span class="tm0">${esc(r.time)}</span></button>`).join('') || '<div class="para" style="padding:.6rem">No recipes yet. Email one to the screen and it appears here in a few minutes.</div>'}</div>`
-    + (to ? `<div class="pane" style="flex:34 1 0"><div class="h2">Add a recipe or photos</div><div class="para">Find a recipe on your phone, tap Share, then Mail, and send it to this address. Photos work the same way.</div>${qr('mailto:' + to, '15rem')}<div class="para" style="margin-top:.8rem">Point your phone’s camera at the code to start the email.</div><div class="para sub" style="font-size:1.45rem;overflow-wrap:break-word">${esc(to)}</div></div>` : ''));
+  setView('Recipes', `<div class="pane" style="flex:${to ? 66 : 100} 1 0;padding:.9rem 1.3rem">${list.map(r => `<button class="li rc" data-r="${esc(r.id)}"><span class="x"><div class="h">${esc(r.title)}</div><div class="f">${esc([r.from && 'From ' + r.from, r.added && relDay(new Date(r.added)), r.site].filter(Boolean).join(', '))}</div></span>${needsPdf(r) ? '<span class="new w">Needs a PDF</span>' : !p[r.id] && now() - Date.parse(r.added) < 14 * DAY ? '<span class="new">New</span>' : ''}<span class="tm0">${esc(r.time)}</span></button>`).join('') || '<div class="para" style="padding:.6rem">No recipes yet. Email one to the screen and it appears here in a few minutes.</div>'}</div>`
+    + (to ? `<div class="pane" style="flex:34 1 0"><div class="h2">Add a recipe or photos</div><div class="para">Find a recipe on your phone, tap Share, then Mail, and send it to this address. If a website doesn’t work, a PDF does. Photos go to the same place.</div>${qr('mailto:' + to, '15rem')}<div class="para" style="margin-top:.8rem">Point your phone’s camera at the code to start the email.</div><div class="para sub" style="font-size:1.45rem;overflow-wrap:break-word">${esc(to)}</div></div>` : ''));
 }
 function viewRecipe(id) {
   const r = recipes().find(x => x.id === id); if (!r) { openView('recipes'); return; }
   V.kind = 'recipe'; V.rid = id; const p = load_(STORE + ':recipes', {}); if (!p[id]) { p[id] = Date.now(); save_(STORE + ':recipes', p); renderStrip(); S.slides = buildSlides(); S.tab = 0; }
+  if (r.pdf) { viewPdf(r, () => openView('recipes')); return; }
+  if (needsPdf(r)) { viewPdfHelp(r, () => openView('recipes')); return; }
   const ck = (S.checks = S.checks || {})[id] || {}, meta = [servesText(r), r.time, r.site && 'from ' + r.site].filter(Boolean).join(', '); let n = 0;
   const ing = r.ingredients.map((t, i) => `<button class="ing${ck[i] ? ' done' : ''}" data-i="${i}"><span class="box"></span><span>${esc(t)}</span></button>`).join('');
   const st = r.steps.map(t => /^## /.test(t) ? `<div class="rs">${esc(t.slice(3))}</div>` : `<div class="stp"><span class="n">${++n}</span><span>${esc(t)}</span></div>`).join('');
-  const open = r.link ? qr(r.link, '17rem') : '';
-  setView(r.title, !ing && !st ? `<div class="pane" style="flex:1"><div class="para" style="font-size:2rem">${esc(r.site || 'That website')} doesn’t let the screen read its recipes, so only the name was saved.</div>${open ? `<div class="para" style="font-size:2rem">Point your phone’s camera at the code to open it.</div>${open}` : ''}</div>`
-    : (ing ? `<div class="pane rec" style="flex:${st ? 40 : 100} 1 0">${meta ? `<div class="mt">${esc(meta)}</div>` : ''}<div class="rh">Ingredients</div>${ing}</div>` : '') + (st ? `<div class="pane rec" style="flex:60 1 0">${!ing && meta ? `<div class="mt">${esc(meta)}</div>` : ''}<div class="rh">Steps</div>${st}</div>` : ''), () => openView('recipes'));
-  if (!ing && !st) $('vtools').className = ''; else recipeZoom(0);
+  setView(r.title, (ing ? `<div class="pane rec" style="flex:${st ? 40 : 100} 1 0">${meta ? `<div class="mt">${esc(meta)}</div>` : ''}<div class="rh">Ingredients</div>${ing}</div>` : '') + (st ? `<div class="pane rec" style="flex:60 1 0">${!ing && meta ? `<div class="mt">${esc(meta)}</div>` : ''}<div class="rh">Steps</div>${st}</div>` : ''), () => openView('recipes'));
+  recipeZoom(0);
 }
 function recipeZoom(d) { // bigger or smaller words, keeping each side at the same spot
+  if (S.pdf) { if (d && S.pdf.pages && S.pdf.pages.length) { save_(STORE + ':pdfz', Math.max(.5, Math.min(1, pdfZoomNow() + d * .125))); pdfLay(S.pdf, $('vbody').querySelector('.pdf')); } return; }
   const v = Math.max(.8, Math.min(1.7, Math.round((recipeSize() + d * .15) * 100) / 100)); if (d) save_(STORE + ':rsize', v);
   document.querySelectorAll('.pane.rec').forEach(e => { const at = e.scrollTop / Math.max(1, e.scrollHeight); e.style.fontSize = v.toFixed(2) + 'rem'; e.scrollTop = at * e.scrollHeight; });
 }
@@ -1659,12 +1754,12 @@ $('greet').addEventListener('click', greetTap);
 $('agenda').addEventListener('click', () => openView('calendar'));
 $('launch').addEventListener('click', () => openView('launch'));
 $('tabs').addEventListener('click', e => { const b = up(e, '[data-t]'); if (b) showTab(+b.dataset.t); });
-$('slide').addEventListener('click', e => { const s = S.slides[S.tab]; if (!s || !s.k) return; const n = up(e, '[data-n]'); openView(s.k, s.k === 'news' ? (n ? n.dataset.n : s.at) : s.k === 'voice' || s.k === 'recipe' ? s.id : undefined); });
+$('slide').addEventListener('click', e => { const s = S.slides[S.tab]; if (!s || !s.k) return; const n = up(e, '[data-n]'); openView(s.k, s.k === 'news' ? (n ? n.dataset.n : s.at) : s.k === 'voice' || s.k === 'recipe' || s.k === 'help' ? s.id : undefined); });
 $('vback').addEventListener('click', () => { if (V.back) V.back(); else closeAll(); });
 $('vbody').addEventListener('click', e => {
   const q = s => { const x = up(e, '[' + s + ']'); return x && x.getAttribute(s); }; let v;
   if ((v = q('data-day'))) viewCalendar(new Date(+v)); else if ((v = q('data-pl'))) viewWeather(+v); else if ((v = q('data-g'))) openGame(v, q('data-s'));
-  else if ((v = q('data-news'))) viewNews(v); else if ((v = q('data-l'))) viewLaunch(v); else if ((v = q('data-vid'))) playNote(v); else if ((v = q('data-r'))) viewRecipe(v); else if ((v = q('data-i'))) tick(v, up(e, '[data-i]'));
+  else if ((v = q('data-news'))) viewNews(v); else if ((v = q('data-l'))) viewLaunch(v); else if ((v = q('data-vid'))) playNote(v); else if (q('data-nohelp')) { const p = load_(STORE + ':nohelp', {}); p[V.rid] = Date.now(); save_(STORE + ':nohelp', p); renderStrip(); S.slides = buildSlides(); S.tab = 0; closeAll(); } else if ((v = q('data-r'))) viewRecipe(v); else if ((v = q('data-i'))) tick(v, up(e, '[data-i]'));
 });
 $('vtools').addEventListener('click', e => { const b = up(e, '[data-z]'); if (b) recipeZoom(+b.dataset.z); });
 $('photos').addEventListener('click', e => { const b = up(e, '[data-ph]'); if (!b) { if (PH.album) PH.load(null, 1); else closeAll(); return; } const k = b.dataset.ph; if (k === 'x') closeAll(); else PH.load(null, k === 'n' ? 1 : -1); });
