@@ -337,7 +337,22 @@ body.night #night { display: flex; } body.night #home { visibility: hidden; }
 #night .c { font-size: 15rem; font-weight: 400; line-height: 1; } #night .d { font-size: 3rem; }
 
 body.m1 .clouds, body.m1 .puff, body.m1 .exs > div, body.m1 #lights g, body.m1 #tw i, body.m2 .clouds.a { animation: none !important; }
+/* ---------- calendar: buttons, week and day ---------- */
+#vcal { display: flex; flex: 0 0 auto; } #vcal:empty { display: none; } #vcal .sg, #vcal .mv { display: flex; } #vcal .mv { margin-left: 2.4rem; }
+#vcal .btn { justify-content: center; min-width: 5rem; } #vcal .btn.on { background: var(--panel); color: var(--ink); } #vcal .btn:disabled { opacity: .35; } #vcal .ar svg { width: 2rem; height: 2rem; display: block; }
+.mo button.out { opacity: .45; } .mo button.out.sel { opacity: 1; }
+.cr { border-top: 1px solid var(--rule); padding: .7rem 0; } .cr .t { font-size: 1.45rem; color: var(--sub); } .cr .n { font-size: 1.8rem; font-weight: 600; line-height: 1.2; overflow-wrap: break-word; }
+.wk0 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); min-height: 100%; }
+.wk0 button { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; text-align: left; padding: 0 .7rem; border-left: 1px solid var(--rule); min-width: 0; } .wk0 button:first-child { border-left: 0; }
+.wk0 .wh { display: block; font-size: 1.5rem; color: var(--sub); padding-bottom: .6rem; } .wk0 .wh b { display: block; font-size: 2.8rem; line-height: 1.1; font-weight: 600; color: var(--ink); } .wk0 .today .wh, .wk0 .today .wh b { color: var(--mark); }
+.wk0 .past { opacity: .5; } .wk0 .wv { display: block; } .wk0 .we { display: block; font-size: 1.55rem; font-weight: 600; line-height: 1.2; border-top: .25rem solid var(--mark); padding: .4rem 0 .9rem; overflow-wrap: break-word; } .wk0 .we span { display: block; font-weight: 400; font-size: 1.35rem; color: var(--sub); }
+.dv { display: flex; flex-direction: column; } .dv .ad { flex: 0 0 auto; padding-bottom: .8rem; } .dv .ad div { font-size: 1.8rem; font-weight: 600; line-height: 1.3; } .dv .ad span { display: inline-block; min-width: 7.2rem; margin-right: .6rem; font-size: 1.45rem; font-weight: 400; color: var(--sub); }
+.dv .tl { flex: 1 0 24rem; position: relative; } .dv .ti { position: absolute; left: 0; right: 0; top: 1rem; bottom: .4rem; } .dv .hl { position: absolute; left: 7.2rem; right: 0; border-top: 1px solid var(--rule); } .dv .hl span { position: absolute; right: 100%; margin-right: .9rem; top: -.95rem; font-size: 1.35rem; line-height: 1.9rem; color: var(--sub); white-space: nowrap; }
+.dv .tb { position: absolute; left: 7.8rem; right: 0; top: 0; bottom: 0; } .dv .bk { position: absolute; box-sizing: border-box; padding: 1px .4rem 1px 0; } .dv .bk > div { box-sizing: border-box; height: 100%; overflow: hidden; background: var(--mark); color: var(--panel); border-radius: .3rem; padding: .25rem .9rem; font-size: 1.6rem; line-height: 1.3; } .dv .bk b { font-weight: 600; margin-right: .6rem; } .dv .bk span { font-size: 1.4rem; white-space: nowrap; }
+.dv .nl { position: absolute; left: 7.2rem; right: 0; border-top: .2rem solid var(--hot); }
 @media (orientation: portrait) { /* the frame stood upright */
+  #vcal { flex: 1 0 100%; justify-content: space-between; margin-top: 1rem; } #vcal .mv { margin-left: 0; } #vhead.cal { flex-wrap: wrap; }
+  .wk0 { display: flex; flex-direction: column; } .wk0 button { flex: 1 0 auto; flex-direction: row; border-left: 0; border-top: 1px solid var(--rule); padding: .8rem .4rem; } .wk0 button:first-child { border-top: 0; } .wk0 .wh { flex: 0 0 6.4rem; } .wk0 .wv { flex: 1; min-width: 0; } .wk0 .we { border-top: 0; border-left: .3rem solid var(--mark); padding: 0 0 0 .9rem; margin: .2rem 0 .8rem; font-size: 1.7rem; }
   html { font-size: calc(1.02vh * var(--scale)); }
   #hero { flex-basis: 39%; } #greet { max-width: 53rem; overflow: hidden; font-size: 1.55rem; } #greet .tag { font-size: 1.3rem; } #clock { font-size: 8.6rem; } #date { font-size: 2.5rem; }
   #right { left: 2.4rem; right: 2.4rem; top: 17.2rem; width: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2.6rem; }
@@ -372,7 +387,7 @@ body.m1 .clouds, body.m1 .puff, body.m1 .exs > div, body.m1 #lights g, body.m1 #
   </main>
   <div id="stale"></div>
 </div>
-<div id="view" role="dialog"><div id="vhead"><button class="btn p" id="vback">Home</button><div id="vtitle"></div><div id="vtools"><button class="btn" data-z="-1" aria-label="Smaller text">A−</button><button class="btn" data-z="1" aria-label="Bigger text">A+</button></div></div><div id="vbody"></div></div>
+<div id="view" role="dialog"><div id="vhead"><button class="btn p" id="vback">Home</button><div id="vtitle"></div><div id="vcal"></div><div id="vtools"><button class="btn" data-z="-1" aria-label="Smaller text">A−</button><button class="btn" data-z="1" aria-label="Bigger text">A+</button></div></div><div id="vbody"></div></div>
 <div id="photos"><div class="cap"><div class="c" id="phclock"></div><div class="d" id="phdate"></div><div class="btns"><button class="btn" data-ph="p">Previous</button><button class="btn" data-ph="n">Next</button><button class="btn p" data-ph="x">Home</button></div></div></div>
 <div id="cele" class="full"></div><div id="lshow" class="full"></div><div id="gift" class="full"></div>
 <div id="night"></div>
@@ -1030,9 +1045,13 @@ function dayEvents(day, keepPast) {
   (cal.events || []).forEach(ev => {
     const s = new Date(ev.start), e = new Date(ev.end);
     if (ev.allDay) { if (s <= day && e > day) out.push({ t: 'All day', n: ev.title, k: -1 }); return; }
+    if (e - s >= DAY && s < day && e > day) { // a trip: on every day it covers
+      if (!keepPast && e < n) return;
+      out.push({ t: sameDay(e, day) ? 'Until ' + timeStr(e).replace(':00', '') : 'All day', n: ev.title, k: -1 }); return;
+    }
     if (!sameDay(s, day)) return;
     if (!keepPast && e < n) return;
-    const is = s <= n && e > n; out.push({ t: is ? 'Now' : timeStr(s), n: ev.title, k: s.getTime(), now: is });
+    const is = s <= n && e > n; out.push({ t: is ? 'Now' : timeStr(s), n: ev.title, k: s.getTime(), now: is, s: +s, e: isNaN(e) ? +s : +e });
   });
   return out.sort((a, b) => a.k - b.k);
 }
@@ -1444,19 +1463,58 @@ function closeAll() {
   const was = V.open; clearTimeout(V.idle); stopNote(); V.open = false; V.token = (V.token || 0) + 1; $('view').className = ''; $('vbody').innerHTML = '';
   PH.stop(); hideLshow(); if (was && S.base) { renderClock(); showTab(S.tab); } photoTimer();
 }
-const setView = (title, html, back) => { V.back = back || null; $('vtools').className = V.kind === 'recipe' ? 'on' : ''; $('vback').textContent = back ? 'Back' : 'Home'; $('vtitle').textContent = title; $('vbody').innerHTML = html; };
+const setView = (title, html, back) => { V.back = back || null; $('vcal').innerHTML = ''; $('vhead').className = V.kind === 'calendar' ? 'cal' : ''; $('vtools').className = V.kind === 'recipe' ? 'on' : ''; $('vback').textContent = back ? 'Back' : 'Home'; $('vtitle').textContent = title; $('vbody').innerHTML = html; };
 
-/* ---------- calendar ---------- */
-function viewCalendar(sel) {
-  const t0 = startOfDay(nowD()), first = addDays(t0, -t0.getDay()), weeks = 6; sel = sel || t0;
-  let g = ''; for (let i = 0; i < 7; i++) g += `<div class="wd">${shortDay(addDays(first, i))}</div>`;
-  for (let i = 0; i < weeks * 7; i++) {
-    const d = addDays(first, i), ev = dayEvents(d, true), past = d < t0;
-    g += `<button data-day="${d.getTime()}" class="${past ? 'past' : ''}${sameDay(d, sel) ? ' sel' : ''}${sameDay(d, t0) ? ' today' : ''}"><span class="n">${d.getDate()}${d.getDate() === 1 || i === 0 ? ' <span>' + fmt(d, { month: 'short' }) + '</span>' : ''}</span>${ev.slice(0, ev.length > 2 ? 1 : 2).map(e => `<span class="e">${esc(e.n)}</span>`).join('')}${ev.length > 2 ? `<span class="e">and ${ev.length - 1} more</span>` : ''}</button>`;
-  }
-  const ev = dayEvents(sel, true), nm = dayDiff(sel) === 0 ? 'Today' : dayDiff(sel) === 1 ? 'Tomorrow' : dayName(sel);
-  setView('Calendar', `<div class="pane" style="flex:68 1 0;padding:1rem 1.2rem"><div class="mo g">${g}</div></div><div class="pane" style="flex:32 1 0"><div class="h2" style="font-size:2.4rem">${nm}</div><div class="para sub">${monthDay(sel)}</div>${ev.length ? ev.map(e => `<div style="border-top:1px solid var(--rule);padding:.7rem 0"><div class="sub" style="font-size:1.45rem">${esc(e.t)}</div><div style="font-size:1.8rem;font-weight:600;line-height:1.2">${esc(e.n)}</div></div>`).join('') : '<div class="para">Nothing planned.</div>'}</div>`);
+/* ---------- calendar: month, week and day ---------- */
+const calRange = () => { // the days the screen has events for
+  const c = S.base && S.base.calendar, t0 = startOfDay(nowD()), d = (v, alt) => { const x = v ? new Date(v) : alt; return isNaN(x) ? alt : x; };
+  return okObj(c) ? [d(c.from, t0), d(c.to, addDays(t0, 42))] : [t0, addDays(t0, 1)];
+};
+const spanStr = e => { const a = timeStr(new Date(e.s)), b = timeStr(new Date(e.e)); return e.k < 0 ? e.t : e.e - e.s >= DAY ? 'From ' + a : e.e <= e.s ? a : (a.slice(-2) === b.slice(-2) ? a.slice(0, -3) : a) + ' – ' + b; };
+const calRows = (ev, none) => ev.length ? ev.map(e => `<div class="cr"><div class="t">${esc(spanStr(e))}</div><div class="n">${esc(e.n)}</div></div>`).join('') : `<div class="para sub">${none || 'Nothing planned.'}</div>`;
+function calStep(k) { // the same view, one month, week or day on or back
+  const C = V.cal, t0 = startOfDay(nowD());
+  if (C.mode === 'day') return addDays(C.sel, k);
+  if (C.mode === 'week') { const a = addDays(C.sel, 7 * k - C.sel.getDay()); return t0 >= a && t0 < addDays(a, 7) ? t0 : a; }
+  const a = new Date(C.sel.getFullYear(), C.sel.getMonth() + k, 1); return t0.getFullYear() === a.getFullYear() && t0.getMonth() === a.getMonth() ? t0 : a;
 }
+function viewCalendar(sel, mode) {
+  const t0 = startOfDay(nowD()), C = V.cal = { sel: startOfDay(sel || t0), mode: mode || (sel && V.cal ? V.cal.mode : 'month') }, [from, to] = calRange(), off = d => d < from || d >= to, y = C.sel.getFullYear(), m = C.sel.getMonth();
+  const wk = addDays(C.sel, -C.sel.getDay()), wkEnd = addDays(wk, 6), year = d => d.getFullYear() !== t0.getFullYear() ? ', ' + d.getFullYear() : '', cls = d => (d < t0 ? 'past' : '') + (sameDay(d, C.sel) ? ' sel' : '') + (sameDay(d, t0) ? ' today' : ''), none = d => off(d) ? 'The screen doesn’t have events for this day.' : 'Nothing planned.';
+  const broken = !okObj(S.base && S.base.calendar) ? '<div class="para">The calendar isn’t loading right now. It will try again in a few minutes.</div>' : '';
+  let title, html, first, last;
+  if (C.mode === 'month') {
+    first = new Date(y, m, 1); last = new Date(y, m + 1, 0); title = fmt(first, { month: 'long', year: 'numeric' });
+    const g0 = addDays(first, -first.getDay()), rows = Math.ceil((first.getDay() + last.getDate()) / 7), fits = rows > 5 ? 2 : 3; let g = '';
+    for (let i = 0; i < 7; i++) g += `<div class="wd">${shortDay(addDays(g0, i))}</div>`;
+    for (let i = 0; i < rows * 7; i++) {
+      const d = addDays(g0, i), ev = dayEvents(d, true), out = d.getMonth() !== m;
+      g += `<button data-day="${d.getTime()}" class="${cls(d)}${out ? ' out' : ''}"><span class="n">${d.getDate()}${out && (d.getDate() === 1 || i === 0) ? ' <span>' + fmt(d, { month: 'short' }) + '</span>' : ''}</span>${ev.slice(0, ev.length > fits ? fits - 1 : fits).map(e => `<span class="e">${esc(e.n)}</span>`).join('')}${ev.length > fits ? `<span class="e">+${ev.length - fits + 1} more</span>` : ''}</button>`;
+    }
+    const n = dayDiff(C.sel);
+    html = `<div class="pane" style="flex:68 1 0;padding:1rem 1.2rem"><div class="mo g">${g}</div></div><div class="pane" style="flex:32 1 0"><div class="h2" style="font-size:2.4rem">${n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : dayName(C.sel)}</div><div class="para sub">${monthDay(C.sel) + year(C.sel)}</div>${broken || calRows(dayEvents(C.sel, true), none(C.sel))}</div>`;
+  } else if (C.mode === 'week') {
+    first = wk; last = wkEnd; title = wk.getMonth() === wkEnd.getMonth() ? monthDay(wk) + ' – ' + wkEnd.getDate() + year(wkEnd) : [wk, wkEnd].map(d => fmt(d, { month: 'short', day: 'numeric' })).join(' – ') + year(wkEnd); let g = '';
+    for (let i = 0; i < 7; i++) { const d = addDays(wk, i), ev = dayEvents(d, true); g += `<button data-day="${d.getTime()}" class="${cls(d)}"><span class="wh"><span>${shortDay(d)}</span><b>${d.getDate()}</b></span><span class="wv">${ev.map(e => `<span class="we"><span>${esc(e.k < 0 ? e.t : e.e - e.s >= DAY ? 'From ' + timeStr(new Date(e.s)) : timeStr(new Date(e.s)))}</span>${esc(e.n)}</span>`).join('')}</span></button>`; }
+    html = `<div class="pane" style="flex:1;padding:1rem 1.2rem">${broken || `<div class="wk0">${g}</div>`}</div>`;
+  } else {
+    first = last = C.sel; title = dayName(C.sel) + ', ' + monthDay(C.sel) + year(C.sel);
+    const ev = dayEvents(C.sel, true), all = ev.filter(e => e.k < 0), hr = v => { const x = new Date(v); return x < addDays(C.sel, 1) ? x.getHours() + x.getMinutes() / 60 : 24; }, it = ev.filter(e => e.k >= 0).map(e => ({ e, a: hr(e.s), b: Math.max(hr(e.e), hr(e.s) + .8) }));
+    if (!it.length) html = `<div class="pane" style="flex:1">${broken || calRows(all, none(C.sel))}</div>`;
+    else {
+      const h0 = Math.min(8, Math.floor(it[0].a)), h1 = Math.max(18, Math.min(24, Math.ceil(Math.max(...it.map(x => x.b))))), P = h => (h - h0) / (h1 - h0) * 100; let lines = '', grp = [], stop = -1;
+      const done = () => { const n = Math.max(...grp.map(x => x.c)) + 1; grp.forEach(x => { x.of = n; }); grp = []; };
+      it.forEach(x => { if (grp.length && x.a >= stop) { done(); stop = -1; } let c = 0; while (grp.some(o => o.c === c && o.b > x.a)) c++; x.c = c; grp.push(x); stop = Math.max(stop, x.b); }); done(); // side by side when they overlap
+      for (let h = h0; h < h1; h++) lines += `<div class="hl" style="top:${P(h).toFixed(2)}%"><span>${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}</span></div>`;
+      const n = hr(+nowD());
+      html = `<div class="pane dv" style="flex:1">${all.length ? `<div class="ad">${all.map(e => `<div><span>${esc(e.t)}</span>${esc(e.n)}</div>`).join('')}</div>` : ''}<div class="tl"><div class="ti">${lines}<div class="tb">${it.map(x => `<div class="bk" style="top:${P(x.a).toFixed(2)}%;height:${(P(Math.min(x.b, h1)) - P(x.a)).toFixed(2)}%;left:${(x.c / x.of * 100).toFixed(2)}%;width:${(100 / x.of).toFixed(2)}%"><div><b>${esc(x.e.n)}</b> <span>${esc(spanStr(x.e))}</span></div></div>`).join('')}</div>${n >= h0 && n <= h1 && sameDay(C.sel, t0) ? `<div class="nl" style="top:${P(n).toFixed(2)}%"></div>` : ''}</div></div></div>`;
+    }
+  }
+  setView(title, html);
+  const word = C.mode, here = t0 >= first && t0 <= last, arrow = (k, no) => `<button class="btn ar" data-cal="${k}" aria-label="${k < 0 ? 'Previous' : 'Next'} ${word}"${no ? ' disabled' : ''}>${svg(`<path d="${k < 0 ? 'M15 4L7 12L15 20' : 'M9 4L17 12L9 20'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`, '0 0 24 24')}</button>`;
+  $('vcal').innerHTML = `<div class="sg">${['month', 'week', 'day'].map(k => `<button class="btn${k === word ? ' on' : ''}" data-cal="${k}">${cap(k)}</button>`).join('')}</div><div class="mv">${arrow(-1, first <= from)}<button class="btn" data-cal="0"${here && sameDay(C.sel, t0) ? ' disabled' : ''}>Today</button>${arrow(1, addDays(last, 1) >= to)}</div>`;
+}
+function calTap(k) { if (/^[a-z]+$/.test(k)) viewCalendar(V.cal.sel, k); else viewCalendar(+k ? calStep(+k) : startOfDay(nowD()), V.cal.mode); }
 /* ---------- weather ---------- */
 function viewWeather(i) {
   const list = places(), p = list[i == null ? S.placeIdx : i]; if (!p) { closeAll(); return; }
@@ -1750,7 +1808,7 @@ function demo() {
   const net = params.liftoff ? now() + +params.liftoff * 1000 : now() + 1.37 * DAY;
   S.launches = { t: Date.now(), list: [{ id: 'a', mission: 'Metop-SG B1', rocket: 'Ariane 62', who: 'Arianespace', net, prec: 'Minute', st: 1, stName: 'Go for Launch', site: 'Guiana Space Centre, French Guiana', pad: 'Ariane Launch Area 4', about: 'A weather satellite that will circle the Earth from pole to pole, improving forecasts across Europe and beyond.', video: 'https://www.youtube.com/watch?v=mBuMJ2oDjbQ', winEnd: 0 }, { id: 'b', mission: 'Starlink Group 15-21', rocket: 'Falcon 9 Block 5', who: 'SpaceX', net: now() + 2.2 * DAY, prec: 'Minute', st: 1, site: 'Vandenberg, California', about: 'A batch of satellites for the Starlink internet service.', video: '' }, { id: 'c', mission: 'LOXSAT 1', rocket: 'Electron', who: 'Rocket Lab', net: now() + 3.1 * DAY, prec: 'Day', st: 2, site: 'Mahia Peninsula, New Zealand', about: 'A small test of storing super-cold rocket fuel in orbit.', video: '' }] };
   S.base = { ok: true, settings: { greeting_names: params.names || 'Everyone', gift_from: 'Love, all of us', mail_address: 'screen@example.com', photo_every: params.photos ? .05 : 3 },
-    calendar: { events: [['Breakfast with the grandkids', 0, 23, 0, 45], ['Swim practice', 1, 16, 0, 90], ['Dentist, Dr. Shaffer', 1, 9, 30, 60], ['Knitting group', 2, 10, 0, 120], ['Bocce league', 2, 18, 0, 90], ['Dinner with the neighbors', 3, 18, 30, 120], ['Christmas cookies', 4, 14, 0, 120], ['Haircut', 5, 11, 0, 30], ['Bowling', 6, 13, 0, 90], ['Book club', 9, 19, 0, 90], ['Eye doctor', 13, 14, 0, 45], ['Tee time', 16, 8, 40, 240]].map(e => ({ title: e[0], start: at(e[1], e[2], e[3]), end: new Date(Date.parse(at(e[1], e[2], e[3])) + e[4] * MIN).toISOString() })).concat([{ title: 'Family visits', start: at(11, 0), end: at(14, 0), allDay: true }]) },
+    calendar: { from: at(-60, 0), to: at(365, 0), events: [['Breakfast with the grandkids', 0, 23, 0, 45], ['Swim practice', 1, 16, 0, 90], ['Dentist, Dr. Shaffer', 1, 9, 30, 60], ['Knitting group', 2, 10, 0, 120], ['Bocce league', 2, 18, 0, 90], ['Dinner with the neighbors', 3, 18, 30, 120], ['Christmas cookies', 4, 14, 0, 120], ['Haircut', 5, 11, 0, 30], ['Bowling', 6, 13, 0, 90], ['Book club', 9, 19, 0, 90], ['Eye doctor', 13, 14, 0, 45], ['Tee time', 16, 8, 40, 240]].map(e => ({ title: e[0], start: at(e[1], e[2], e[3]), end: new Date(Date.parse(at(e[1], e[2], e[3])) + e[4] * MIN).toISOString() })).concat([{ title: 'Family visits', start: at(11, 0), end: at(14, 0), allDay: true }]) },
     places: [pl('Bedford', 'bedford', 34 + b, 2, 40, 39 + b, 24 + b, [2, 1, 71, 3, 0, 61]), pl('Havertown', 'havertown', 41 + b, 0, 10, 45 + b, 31 + b, [0, 2, 61, 3, 1, 0]), pl('Lake Placid', 'lakeplacid', 24 + b, summer ? 1 : 73, 90, 28 + b, 12 + b, [summer ? 1 : 73, 3, 1, 71, 2, 0]), pl('Bemus Point', 'bemuspoint', 31 + b, 3, 95, 34 + b, 25 + b, [3, 85, 3, 2, 1, 3]), pl('Norwich', 'norwich', 38 + b, 1, 20, 42 + b, 28 + b, [1, 0, 61, 2, 2, 3])],
     alerts: params.alert ? [{ place: 'Bedford', event: 'Winter Weather Advisory', ends: at(1, 7), description: 'Snow expected. Total accumulations of 2 to 4 inches. Plan on slippery road conditions.' }] : [],
     sports: { teams: tm, items: [], golf: { on: true } },
@@ -1786,9 +1844,10 @@ $('slide').addEventListener('click', e => { const s = S.slides[S.tab]; if (!s ||
 $('vback').addEventListener('click', () => { if (V.back) V.back(); else closeAll(); });
 $('vbody').addEventListener('click', e => {
   const q = s => { const x = up(e, '[' + s + ']'); return x && x.getAttribute(s); }; let v;
-  if ((v = q('data-day'))) viewCalendar(new Date(+v)); else if ((v = q('data-pl'))) viewWeather(+v); else if ((v = q('data-g'))) openGame(v, q('data-s'));
+  if ((v = q('data-day'))) viewCalendar(new Date(+v), V.cal.mode === 'week' ? 'day' : V.cal.mode); else if ((v = q('data-pl'))) viewWeather(+v); else if ((v = q('data-g'))) openGame(v, q('data-s'));
   else if ((v = q('data-news'))) viewNews(v); else if ((v = q('data-l'))) viewLaunch(v); else if ((v = q('data-vid'))) playNote(v); else if (q('data-nohelp')) { const p = load_(STORE + ':nohelp', {}); p[V.rid] = Date.now(); save_(STORE + ':nohelp', p); renderStrip(); S.slides = buildSlides(); S.tab = 0; closeAll(); } else if ((v = q('data-r'))) viewRecipe(v); else if ((v = q('data-i'))) tick(v, up(e, '[data-i]'));
 });
+$('vcal').addEventListener('click', e => { const b = up(e, '[data-cal]'); if (b && !b.disabled) calTap(b.dataset.cal); });
 $('vtools').addEventListener('click', e => { const b = up(e, '[data-z]'); if (b) recipeZoom(+b.dataset.z); });
 $('photos').addEventListener('click', e => { const b = up(e, '[data-ph]'); if (!b) { if (PH.album) PH.load(null, 1); else closeAll(); return; } const k = b.dataset.ph; if (k === 'x') closeAll(); else PH.load(null, k === 'n' ? 1 : -1); });
 $('cele').addEventListener('click', hideCele); $('lshow').addEventListener('click', hideLshow);
